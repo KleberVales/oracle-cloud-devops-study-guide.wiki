@@ -1,20 +1,38 @@
 # DevOps: Overview
 
-## O que é DevOps?
+O DevOps surge como solução para superar os desafios da separação entre desenvolvimento (Dev) e operações (Ops), que tradicionalmente trabalhavam em silos e geravam atrasos, falhas em produção e conflitos internos.
 
-- Cultura, práticas e ferramentas que unem Desenvolvimento (Dev) e Operações (Ops).
-- Objetivo: entregar software com mais rapidez, qualidade e segurança.
+Ele promove colaboração, automação e uma cultura contínua, permitindo entregas rápidas e estáveis. O ciclo de vida DevOps é composto por 8 fases integradas: plan, code, build, test, release, deploy, operate e monitor.
 
-## Princípios fundamentais
+Diferente apenas do ágil ou da integração contínua, o DevOps cobre todo o processo, garantindo entrega contínua (CI/CD), monitoramento constante e feedback rápido.
 
-- Colaboração entre equipes de dev e ops.
-- Automação de build, testes, deploy e monitoramento.
-- Integração Contínua (CI): código integrado e testado várias vezes ao dia.
-- Entrega Contínua (CD): releases frequentes e confiáveis.
-- Feedback contínuo: monitoramento e métricas em tempo real.
+Entre os benefícios estão:
+
+- Maior qualidade de software e estabilidade.
+- Redução de custos e tempo de entrega.
+- Melhor engajamento e colaboração entre equipes.
+- Inovação mais rápida e previsível.
 
 
 # OCI DevOps Service
+
+O OCI DevOps Service é a solução da Oracle Cloud para CI/CD (Continuous Integration e Continuous Delivery), que simplifica o ciclo de vida de entrega de software. Ele permite armazenar, versionar, compilar, testar e implantar aplicações de forma automatizada, integrada e segura.
+
+Principais recursos:
+
+- Code Repositories: repositórios privados no OCI ou integração com GitHub, GitLab e Bitbucket.
+- Build Pipelines: pipelines automatizados que compilam e testam código a cada commit ou pull request.
+- Deployment Pipelines: orquestram implantações em OCI Compute, Functions e OKE (Oracle Kubernetes Engine).
+- Deployment Pipelines: orquestram implantações em OCI Compute, Functions e OKE (Oracle Kubernetes Engine).
+- Deployment Pipelines: orquestram implantações em OCI Compute, Functions e OKE (Oracle Kubernetes Engine).
+
+Benefícios:
+
+- Automação completa do ciclo de entrega de software.
+- Escalabilidade, com runners gerenciados para builds paralelos.
+- Integração nativa com serviços OCI e interoperabilidade com Git.
+- Segurança e confiabilidade, com menos erros manuais e correção rápida de falhas.
+- Baixo custo, pagando apenas pelos recursos de destino usados na implantação.
 
 # Case Study – I: Migrando e Modernizando o site Vision Stays no OCI
 
@@ -58,6 +76,33 @@
 
 - Automatizar ciclo de desenvolvimento com OCI DevOps Projects e OCI Resource Manager (Terraform).
 - Monitoramento com OCI Logging, Monitoring e Notifications.
+
+# Case Study: Vision Stays Application
+
+O Vision Stays é um estudo de caso que demonstra como projetar e implantar uma aplicação escalável na Oracle Cloud Infrastructure (OCI), utilizando práticas de Cloud Native e DevOps.
+
+Arquitetura principal:
+
+- Microservices: customer service, hotel service e booking service, containerizados e implantados no OCI Container Engine for Kubernetes (OKE).
+- Serverless Functions: criadas para integração com terceiros, expostas e protegidas via OCI API Gateway.
+- Banco de dados: uso do Autonomous JSON Database para armazenar dados gerados pelos microsserviços.
+- Front-end: hospedado em OCI Compute VM com Load Balancer e proteção do Web Application Firewall (WAF).
+
+DevOps e CI/CD:
+
+- Integração com OCI DevOps Project, utilizando Code Repository, Build Pipelines e Deployment Pipelines.
+- Criação de artefatos armazenados em OCI Artifact/Container Registry.
+- Estratégias de deploy: Blue-Green e Canary, garantindo confiabilidade e menor impacto.
+
+Serviços complementares:
+
+- Notifications & Streaming: envio de alertas (e.g., novas reservas).
+- Vault: armazenamento seguro de credenciais.
+- Observability (Monitoring, Logging, Events, Alerts): métricas em tempo real, automação de respostas e análises detalhadas para manter performance e segurança.
+
+Conclusão:
+
+Essa arquitetura ilustra como combinar microsserviços, containerização, serverless e práticas de DevOps na OCI para entregar aplicações modernas, seguras, escaláveis e com alta disponibilidade.
 
 
 
