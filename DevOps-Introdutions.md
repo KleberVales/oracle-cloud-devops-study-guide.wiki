@@ -77,7 +77,7 @@ Benefícios:
 - Automatizar ciclo de desenvolvimento com OCI DevOps Projects e OCI Resource Manager (Terraform).
 - Monitoramento com OCI Logging, Monitoring e Notifications.
 
-# Case Study: Vision Stays Application
+# Case Study - II: Vision Stays Application
 
 O Vision Stays é um estudo de caso que demonstra como projetar e implantar uma aplicação escalável na Oracle Cloud Infrastructure (OCI), utilizando práticas de Cloud Native e DevOps.
 
