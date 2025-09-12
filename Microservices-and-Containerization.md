@@ -1,4 +1,36 @@
 # 1. Microservices Architecture: Overview
+
+O que são Microservices
+
+- Abordagem de desenvolvimento que divide uma aplicação em componentes independentes, comunicando-se por APIs.
+- Cada serviço pode ser desenvolvido, testado e implantado de forma autônoma.
+- Permite uso de linguagens diferentes dentro da mesma aplicação (ex.: Node.js, Python, Java).
+
+Principais Características
+
+- Loosely coupled (baixo acoplamento): mudanças em um serviço não impactam os outros.
+- Escalabilidade: cada microserviço pode ser escalado individualmente.
+- Resiliência: falhas em um serviço não derrubam toda a aplicação.
+- Manutenibilidade: fácil de atualizar ou substituir apenas uma parte.
+
+Arquitetura típica
+
+- API Layer: ponto de entrada para requisições externas.
+- Logic Layer: foco em tarefas de negócio específicas, podendo usar linguagens diferentes.
+- Data Store Layer: cada microserviço pode ter seu próprio banco de dados.
+- Containerização: serviços rodam em containers (geralmente gerenciados por Kubernetes).
+
+Microservices vs Monolithic
+
+- Monolítico: aplicação inteira como um único bloco, difícil de escalar, manter e resiliente a falhas.
+- Microservices: independentes, flexíveis, escaláveis, com maior reutilização via APIs.
+
+Comunicação entre Microservices
+
+- Pode ser síncrona (HTTP, gRPC) ou assíncrona (mensageria como Kafka, RabbitMQ via AMQP).
+- Pode ser para um receptor (command pattern) ou múltiplos receptores (event-driven).
+- Protocolos binários como gRPC são eficientes para comunicação interna.
+
 # 2. Design Methodology of Microservices
 # 3. Introduction to Containerization
 # 4. Docker Component 
