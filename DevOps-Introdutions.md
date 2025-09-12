@@ -23,8 +23,8 @@ Principais recursos:
 - Code Repositories: repositórios privados no OCI ou integração com GitHub, GitLab e Bitbucket.
 - Build Pipelines: pipelines automatizados que compilam e testam código a cada commit ou pull request.
 - Deployment Pipelines: orquestram implantações em OCI Compute, Functions e OKE (Oracle Kubernetes Engine).
-- Deployment Pipelines: orquestram implantações em OCI Compute, Functions e OKE (Oracle Kubernetes Engine).
-- Deployment Pipelines: orquestram implantações em OCI Compute, Functions e OKE (Oracle Kubernetes Engine).
+- Deployment Strategies: suporte a blue-green, canary e rolling updates, reduzindo riscos e evitando downtime.
+- Integração com OCI Services: funciona com VMs, Kubernetes, Functions, Vault, Artifact Repositories e outros.
 
 Benefícios:
 
