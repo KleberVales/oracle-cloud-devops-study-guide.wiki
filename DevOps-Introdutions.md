@@ -34,6 +34,25 @@ Benefícios:
 - Segurança e confiabilidade, com menos erros manuais e correção rápida de falhas.
 - Baixo custo, pagando apenas pelos recursos de destino usados na implantação.
 
+### Serviços abordados
+
+**OCI Compute**
+
+É um dos serviços fundamentais da Oracle Cloud Infrastructure (OCI) — e funciona como o “motor” que permite executar aplicações, sistemas e cargas de trabalho na nuvem.
+
+O OCI Compute permite que você provisione e gerencie instâncias de computação — ou seja, servidores virtuais ou físicos que rodam seus aplicativos, bancos de dados, APIs, etc. Você pode escolher o tipo de instância ideal para sua necessidade, configurar recursos como CPU, memória, rede e armazenamento, e escalar conforme o uso
+
+🧩 Tipos de instância disponíveis
+
+Tipo de Instância | Descrição
+-- | --
+Bare Metal | Acesso direto ao servidor físico. Ideal para alto desempenho e isolamento.
+Máquina Virtual (VM) | Ambiente virtualizado que compartilha o hardware físico com outras VMs.
+Instâncias Expansíveis | VMs que aumentam temporariamente o desempenho da CPU em picos de uso.
+
+
+
+
 # Case Study – I: Migrando e Modernizando o site Vision Stays no OCI
 
 ## Contexto
