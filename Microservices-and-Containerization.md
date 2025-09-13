@@ -158,3 +158,13 @@ O Docker combina cliente, daemon e registries para simplificar o ciclo de vida d
 # 13. Demo: Managing OCIR (Push Images) parte 2
 # 14. Demo: Managing OCIR (pull Images) parte 3
 # 15. Demo: Managing OCIR (Image Management tasks) parte 4
+# 16. Introduction to container instance
+# 17. Features and Use Cases of Container Instances
+# 18. Working with Container Instance - I
+# 19. Working with Container Instance - II
+# 20. Demo: Deploying a fully functional wordPress site using Container Instances - part 1
+# 21. Demo: Deploying a fully functional wordPress site using Container Instances - part 2
+# 22. Demo: Deploying a fully functional wordPress site using Container Instances - part 3
+# 23. Demo: Working with Container Instances
+
+
