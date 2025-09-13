@@ -151,6 +151,49 @@ O Docker combina cliente, daemon e registries para simplificar o ciclo de vida d
 # 6. Working with Docker Images
 # 7. Demo: Working with Docker Images and Repository
 # 8. Introduction to Oracle Cloud Infrastructure Registry OCIR
+
+What is OCIR?
+
+
+Oracle Cloud Infrastructure Registry (OCIR) is a fully managed container registry provided by Oracle.
+It allows developers to store, manage, and share container images in a secure and scalable environment.
+OCIR supports both private and public registries and is fully compliant with Open Container Initiative (OCI) standards, ensuring compatibility with Docker and Kubernetes ecosystems.
+
+Key Features and Benefits
+
+- Scalable and Highly Available: Built on OCI’s resilient infrastructure.
+- Private and Public Access: Control image visibility as needed.
+- Multi-architecture Support: Handles manifest lists for different platforms (ARM, AMD64).
+- Helm Chart Support: Store and manage Helm charts alongside images.
+- Integration with OKE: Seamless use with Oracle Kubernetes Engine.
+- Secure Access: Supports service gateway for private communication within OCI VCNs.
+- IAM Integration: Authentication through OCI Identity for controlled access.
+- Regional Availability: Pull and push images from the same region for low latency.
+- Repository Quotas: Up to 500 repositories per region, 500GB total storage, and 100,000 images per repository.
+- Anywhere Access: Work with container CLI locally, on-premises, or from the cloud.
+
+Core Concepts
+
+- Image: A read-only template with instructions for creating a container, including application code and dependencies.
+- Repository: A named collection of related images, often representing different versions of the same application.
+- Tag: A label identifying a specific version of an image (e.g., v1.0, latest).
+- Region Key: Identifies the OCI region where the registry is hosted (e.g., iad.ocir.io).
+- Tenancy Namespace: A unique string assigned to each OCI tenancy, used in registry paths.
+- Registry Identifier: Combination of region key and tenancy namespace (e.g., iad.ocir.io/namespace).
+- Image Path: Full path to a specific image, including repository name and tag (e.g., iad.ocir.io/namespace/myapp:latest).
+
+### Example
+
+Suppose you have a repository named project01/acme-web-app in the Ashburn region (iad), with tenancy namespace abc123xyz.
+
+The fully qualified image path would be:
+
+```bash
+iad.ocir.io/abc123xyz/project01/acme-web-app:4.6.3
+```
+
+
+
 # 9. managing OCIR
 # 10. Demo: Managing OCIR
 # 11. OCIR Images Concepts
