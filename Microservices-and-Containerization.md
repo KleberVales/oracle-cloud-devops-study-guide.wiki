@@ -74,7 +74,79 @@ O design de microservices, baseado em metodologias como a 12-Factor App, é alta
 
 
 # 3. Introduction to Containerization
+
+Containerização é uma forma moderna de virtualização que permite executar aplicações em ambientes isolados chamados containers, todos compartilhando o mesmo sistema operacional subjacente. O coração dessa tecnologia é o container engine, que atua como ambiente de execução, gerenciando a criação, implantação e execução dos containers.
+
+Um container pode ser comparado a uma mala digital que carrega tudo o que uma aplicação precisa para rodar: binários, bibliotecas, arquivos de configuração e dependências. Essa encapsulação garante que a aplicação seja portável e independente do ambiente, podendo rodar da mesma forma em bare metal, máquinas virtuais ou plataformas em nuvem.
+
+Containerização vs. Virtualização
+
+- Virtualização tradicional: cada máquina virtual (VM) contém um sistema operacional completo, o que gera maior consumo de recursos. É como ter várias casas independentes em um mesmo terreno, cada uma com sua própria estrutura.
+
+- Containerização: todos os containers compartilham o mesmo kernel do sistema operacional, mas possuem seus próprios espaços isolados. É como um prédio onde cada andar representa um container: separados, mas ainda usando a mesma infraestrutura. Isso torna os containers mais leves, rápidos e eficientes.
+
+Benefícios da Containerização
+
+- Portabilidade: containers executam de forma uniforme em qualquer ambiente.
+- Agilidade: aplicações iniciam rapidamente e podem ser movidas com facilidade.
+- Eficiência: compartilhamento do kernel do SO e reutilização de camadas otimizam o uso de recursos.
+- Isolamento de falhas: problemas em um container não afetam os demais.
+- Gerenciamento simplificado: ferramentas de orquestração como Kubernetes (OKE na Oracle Cloud) automatizam tarefas como deploy, escalabilidade e monitoramento.
+- Segurança: isolamento e permissões bem definidas reduzem riscos de ataques.
+
 # 4. Docker Component 
+
+O Docker é uma plataforma essencial para a containerização, composta por vários componentes que trabalham em conjunto para gerenciar imagens, containers, redes e volumes. Entender essa arquitetura é fundamental para usar Docker de forma eficiente.
+
+Principais Componentes do Docker
+
+- Docker Client
+É a interface pela qual desenvolvedores ou profissionais de DevOps interagem com o Docker. O cliente envia comandos (como docker run, docker ps, docker stop) ao Docker Daemon. Essa comunicação acontece via REST APIs, podendo ser local ou remota.
+
+- Docker Daemon (dockerd)
+É um processo em segundo plano que gerencia imagens, containers, volumes e redes. Ele escuta as requisições do cliente e executa as ações solicitadas. O Daemon pode se comunicar com múltiplos clientes ao mesmo tempo.
+
+- Docker Registry
+Serviço responsável por armazenar e distribuir imagens.
+   - Públicos: Docker Hub, Docker Cloud.
+   - Privados: podem ser criados e hospedados, por exemplo, no Oracle Cloud Infrastructure Registry (OCIR).
+Dentro do registro, existem repositórios, que guardam uma ou mais versões de uma mesma imagem.
+
+Containers vs. Virtual Machines
+
+- Máquinas Virtuais (VMs)
+  - Cada VM roda um sistema operacional completo (guest OS).
+  - São mais pesadas (vários GBs).
+  - Levam minutos para iniciar.
+  - Garantem forte isolamento e segurança.
+  - Indicadas quando é necessário rodar aplicações que exigem sistemas operacionais distintos.
+
+- Containers
+  - Compartilham o kernel do sistema operacional do host.
+  - São extremamente leves (alguns MBs).
+  - Iniciam em segundos.
+  - Permitem rodar muito mais aplicações em um único servidor.
+  - Favorecem portabilidade, velocidade e custo reduzido.
+
+Em resumo, containers oferecem uma solução mais ágil e eficiente que VMs em cenários de desenvolvimento e produção modernos.
+
+- Comandos Essenciais do Docker
+- docker run <image> → Cria e executa um container.
+- docker start <id|name> → Inicia um container parado.
+- docker stop <id|name> → Para um container em execução.
+- docker restart <id|name> → Reinicia um container.
+- docker ps → Lista containers em execução.
+- docker ps -a → Lista todos os containers (ativos e parados).
+- docker logs <id|name> → Mostra os logs de um container.
+- docker inspect <id|name> → Exibe detalhes do container.
+- docker rm <id|name> → Remove um container.
+
+Conclusão
+
+O Docker combina cliente, daemon e registries para simplificar o ciclo de vida dos containers. Ele supera as limitações das máquinas virtuais tradicionais, oferecendo uma solução leve, rápida e altamente portátil, essencial para ambientes baseados em microservices e DevOps.
+
+
+
 # 5. Demo: Docker Basic Commands
 # 6. Working with Docker Images
 # 7. Demo: Working with Docker Images and Repository
