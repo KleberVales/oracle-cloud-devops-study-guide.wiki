@@ -201,6 +201,57 @@ Kubernetes oferece diversos recursos avançados para gerenciar aplicações em c
 - Resource Usage Monitoring → monitora consumo de CPU, memória e custo associado.
 
 # 5.  Demo: Kubernetes Basic Commands - I
+
+Ao trabalhar com Kubernetes, utilizamos principalmente a ferramenta de linha de comando kubectl.
+Com ela, é possível interagir com o cluster, inspecionar recursos, criar ou remover objetos e realizar operações de manutenção.
+
+Aqui estão os comandos básicos mais utilizados:
+
+1. Informações sobre o cluster
+
+- kubectl version → mostra a versão do cliente e do servidor Kubernetes.
+- kubectl cluster-info → exibe informações sobre o cluster em execução.
+- kubectl get nodes → lista todos os nós do cluster e seu status.
+
+2. Trabalhando com Pods
+
+- kubectl get pods → lista os pods em execução no namespace padrão.
+- kubectl get pods -n <namespace> → lista pods em um namespace específico.
+- kubectl describe pod <nome-do-pod> → mostra detalhes de um pod, incluindo eventos e status.
+- kubectl logs <nome-do-pod> → exibe os logs de um pod.
+- kubectl exec -it <nome-do-pod> -- /bin/sh → acessa o terminal interativo de um pod.
+
+3. Trabalhando com Deployments
+
+- kubectl get deployments → lista os deployments existentes.
+- kubectl create deployment <nome> --image=<imagem> → cria um deployment simples.
+- kubectl scale deployment <nome> --replicas=<n> → escala um deployment para o número desejado de réplicas.
+- kubectl rollout status deployment/<nome> → verifica o status de uma atualização.
+- kubectl rollout undo deployment/<nome> → desfaz a última atualização.
+
+4. Trabalhando com Services
+
+- kubectl get services → lista os serviços configurados.
+- kubectl expose deployment <nome> --type=NodePort --port=80 → expõe um deployment como serviço.
+
+5. Trabalhando com Configurações e Arquivos YAML
+
+- kubectl apply -f <arquivo.yaml> → aplica a configuração definida em um arquivo YAML.
+- kubectl delete -f <arquivo.yaml> → remove o recurso definido no arquivo.
+- kubectl get all → lista todos os recursos do namespace atual.
+
+6. Namespaces
+
+- kubectl get namespaces → lista todos os namespaces.
+- kubectl create namespace <nome> → cria um novo namespace.
+- kubectl delete namespace <nome> → remove um namespace.
+
+7. Depuração
+
+- kubectl describe <recurso> <nome> → mostra informações detalhadas de um recurso.
+- kubectl top pods → exibe uso de CPU e memória por pod (necessário metrics-server).
+- kubectl top nodes → exibe uso de CPU e memória por nó.
+
 # 6.  Demo: Kubernetes Basic Commands - II
 # 7.  Demo: Kubernetes Basic Commands - III
 # 8.  Demo: Kubernetes Basic Commands - IV
