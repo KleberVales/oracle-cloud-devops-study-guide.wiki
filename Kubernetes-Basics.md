@@ -120,7 +120,58 @@ Os worker nodes executam pods, e dentro dos pods rodam containers. Esses contain
 
 
 
-# 4.  Components of Kubernetes Architecture and its features
+# 4.  📌 Components of Kubernetes Architecture and Its Features
+
+🏗️ Kubernetes Architecture
+
+Um cluster Kubernetes possui dois grandes blocos:
+  - Control Plane → responsável por gerenciar e orquestrar o cluster.
+  - Worker Nodes (Data Plane) → executam os pods e os containers.
+Um cluster pode conter um master node e vários worker nodes, e os clusters podem ser implantados tanto on-premises quanto na nuvem.
+
+🔑 Control Plane Components
+
+O Control Plane contém os principais serviços de gestão do cluster:
+
+1. API Server
+
+  - Porta de entrada de todas as requisições externas (kubectl, REST API).
+  - Faz autenticação e roteia chamadas para os demais componentes internos.
+
+2. etcd
+
+  - Banco de dados key-value que armazena todo o estado do cluster.
+  - Guarda configs, métricas e metadados de pods, serviços e deployments.
+
+3. Kube-scheduler
+
+  - Responsável por alocar pods em nodes.
+  - Analisa limites de recursos, disponibilidade e requisitos declarados no manifesto YAML.
+
+4. Controller Manager
+
+- Executa vários controladores que monitoram o estado do cluster:
+  - Replication Controller
+  - Endpoint Controller
+  - Namespace Controller
+  - Service Account Controller
+  - DaemonSet Controller
+  - Job Controller
+- Corrige divergências entre estado atual e estado desejado.
+
+5. Cloud Controller Manager
+
+- Introduzido no Kubernetes 1.6 (ainda em fase alpha).
+- Permite integração direta com provedores de nuvem (como OCI, AWS, GCP).
+- Executa controladores específicos do provedor.
+
+--- 
+
+🔑 Worker Node Components
+
+
+
+
 # 5.  Demo: Kubernetes Basic Commands - I
 # 6.  Demo: Kubernetes Basic Commands - II
 # 7.  Demo: Kubernetes Basic Commands - III
