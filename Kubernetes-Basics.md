@@ -51,7 +51,75 @@ Kubernetes atua como um maestro de orquestra:
 
 
 
-# 3.  Overview fo Kubernete Architecture and it´s main components
+# 3.  📌 Kubernetes Architecture and Main Components
+
+🏗️ Cluster Architecture
+
+- Um cluster Kubernetes possui dois planos principais:
+  - Control Plane → Responsável por gerenciar o cluster, garantindo o “estado desejado”.
+  - Data Plane → Contém os worker nodes, que podem ser máquinas físicas ou virtuais.
+
+Os worker nodes executam pods, e dentro dos pods rodam containers. Esses containers usam imagens armazenadas em um registry (no caso da OCI, o Oracle Container Registry – OCIR).
+
+🔑 Principais Componentes
+
+1. Node
+- Menor unidade de hardware no Kubernetes.
+- Representa uma máquina de trabalho (VM ou física).
+- Contém o runtime de containers e pode executar múltiplos pods.
+
+2. Pod
+- Unidade básica do Kubernetes.
+- Agrupa containers, armazenamento e IP de rede.
+- Normalmente contém um container principal, mas pode ter sidecars (ex: logs, proxy).
+- Cada pod tem um IP privado, mas são efêmeros → se morrem, recebem novo IP.
+
+3. Service
+- Cria um endpoint estável para acessar pods que mudam constantemente de IP.
+- Tipos de Service:
+    - ClusterIP → Padrão, acessível apenas dentro do cluster.
+    - NodePort → Expõe o serviço via IP do node + porta fixa.
+    - LoadBalancer → Cria um balanceador de carga externo (ex.: OCI Load Balancer).
+
+4. Ingress
+- Controla o roteamento de tráfego externo para múltiplos serviços.
+- Permite mapear domínios e rotas (ex.: /placeorder → Service A, /cancelorder → Service B).
+- Suporta protocolos seguros (HTTPS) e múltiplos serviços sob o mesmo IP.
+
+5. Deployment
+- Objeto do Kubernetes para gerenciar réplicas de pods.
+- Permite:
+   - Criar e atualizar pods automaticamente.
+   - Escalar horizontalmente.
+   - Fazer rollback de versões anteriores.
+   - Fazer rolling updates sem downtime.
+
+6. ConfigMap
+- Armazena variáveis de configuração em formato key-value.
+- Evita a necessidade de rebuildar imagens sempre que uma config muda.
+- Ex.: URLs de banco de dados, variáveis de ambiente.
+
+7. Secret
+- Similar ao ConfigMap, mas para dados sensíveis.
+- Ex.: senhas, tokens, chaves SSH.
+- Armazenados em formato base64 e usados com criptografia no cluster.
+
+8. Volumes
+- Permitem persistência de dados, já que pods são efêmeros.
+- Dados armazenados em volumes sobrevivem à reinicialização de pods.
+- Usados, por exemplo, em bancos de dados.
+
+9. StatefulSets
+- Usados para aplicações stateful (com estado), como MySQL, PostgreSQL, Oracle DB.
+- Garantem:
+  - Identificadores de rede estáveis.
+  - Armazenamento persistente.
+  - Escalonamento e atualizações ordenadas.
+- Ex.: em um cluster MySQL, apenas o pod primário recebe escritas, e os secundários são sincronizados.
+
+
+
+
 # 4.  Components of Kubernetes Architecture and its features
 # 5.  Demo: Kubernetes Basic Commands - I
 # 6.  Demo: Kubernetes Basic Commands - II
