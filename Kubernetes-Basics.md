@@ -169,8 +169,36 @@ O Control Plane contém os principais serviços de gestão do cluster:
 
 🔑 Worker Node Components
 
+Os nodes executam os pods e têm três serviços principais:
 
+1. Kubelet
+- Gerencia os pods dentro do node.
+- Garante que os containers definidos nos manifestos estejam rodando e saudáveis.
 
+2. Kube-proxy
+- Atua como proxy de rede e load balancer interno.
+- Garante a comunicação entre pods e também entre pods e serviços.
+
+3. Container Runtime
+- Responsável por executar os containers.
+- Kubernetes suporta runtimes compatíveis com OCI: Docker, CRI-O, rkt.
+
+⚙️ Kubernetes Features
+
+Kubernetes oferece diversos recursos avançados para gerenciar aplicações em containers:
+
+- Health Checks:
+  - Readiness Probes → verifica se o app está pronto para receber tráfego.
+  - Liveness Probes → detecta se o app está vivo, substituindo pods inativos.
+- Networking → conecta containers, isola workloads e expõe serviços.
+- Service Discovery → permite que containers encontrem e se conectem entre si.
+- Load Balancing → distribui tráfego entre réplicas de containers.
+- Logging → gera logs por pod, permitindo monitorar o comportamento da aplicação.
+- Rolling Updates → atualiza containers em produção com mínimo downtime.
+- Automatic Bin Packing → distribui containers de forma inteligente nos nodes, levando em conta recursos e restrições.
+- Replication & Autoscaling → mantém o número desejado de réplicas, aumentando ou reduzindo conforme CPU ou métricas customizadas.
+- Volume Management → garante persistência de dados mesmo que os pods sejam reiniciados.
+- Resource Usage Monitoring → monitora consumo de CPU, memória e custo associado.
 
 # 5.  Demo: Kubernetes Basic Commands - I
 # 6.  Demo: Kubernetes Basic Commands - II
