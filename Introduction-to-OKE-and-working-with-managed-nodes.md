@@ -53,7 +53,43 @@ Basic Cluster
 
 
 # 3.  Serverless Kubernetes with virtual nodes
+
+O OKE (Oracle Kubernetes Engine) oferece a possibilidade de executar Kubernetes em modo serverless através dos Virtual Nodes. Essa funcionalidade elimina a necessidade de gerenciar manualmente a infraestrutura de nós, permitindo que as equipes foquem exclusivamente nas aplicações.
+
+- Managed Nodes (para comparação)
+
+Antes de entender os Virtual Nodes, é importante lembrar como funcionam os Managed Nodes:
+
+  - São instâncias de compute (VMs ou bare metal) dentro do tenancy do usuário.
+  - Exigem que o time configure, atualize e gerencie o Kubernetes nos nós.
+  - Incluem componentes como:
+    - Kubelet: o "cérebro" do host.
+    - Container Runtime (CRI-O ou containerd).
+  - Permitem configurações personalizadas (ex: GPUs, NVMe, ARM/x86), mas exigem conhecimento técnico e manutenção constante.
+
+- Virtual Nodes
+
+  - São nós totalmente gerenciados e altamente disponíveis, que se apresentam ao Kubernetes como nós reais.
+  - Baseados no projeto Virtual Kubelet da CNCF, que traduz a integração entre Kubernetes e OCI.
+  - A Oracle é o primeiro grande provedor cloud a oferecer uma solução serverless Kubernetes totalmente gerenciada.
+  - Localizados dentro de um único Availability Domain e Fault Domain no OCI.
+
+Componentes principais:
+
+1. Pod Management → gerenciamento do ciclo de vida dos pods é feito pelo Virtual Kubelet.
+2. Container Instance Management → execução dos containers utilizando instâncias de container do OCI.
+
+- Características e Benefícios
+
+  - Escalabilidade simplificada: suporta até 1.000 pods por Virtual Node (com expectativa de aumentar esse limite).
+  - Custo otimizado: você paga apenas pelos recursos consumidos pelas aplicações, sem custos com infraestrutura ociosa.
+  - Alta densidade de pods: suporta mais de 10 vezes o número de pods em comparação a um nó tradicional.
+  - Foco no aplicativo: elimina a preocupação com upgrades, troubleshooting ou capacidade de nós.
+  - Serverless Kubernetes Experience: oferece elasticidade nativa e isolamento forte através das Container Instances do OCI.
+
 # 4.  Supported Images and Shapes for Worker Nodes
+
+Ao criar um cluster no Oracle Kubernetes Engine (OKE), você pode personalizar os worker nodes escolhendo tanto a imagem do sistema operacional quanto a shape (configuração de CPU e memória). Essa flexibilidade permite adaptar o cluster às necessidades específicas da aplicação.
 # 5.  Prerequisite to Create an OKE Cluster
 # 6.  Policy Configuration for Cluster Creation and Deployment
 # 7.  Creating Kubernetes clusters Using Console Workflows
