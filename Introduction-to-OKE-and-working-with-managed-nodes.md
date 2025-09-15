@@ -164,6 +164,72 @@ oci ce node-pool-options get --node-pool-options-id all
 ```
 
 # 5.  Prerequisite to Create an OKE Cluster
+
+Antes de criar um OKE (Oracle Kubernetes Engine) Cluster, alguns pré-requisitos fundamentais precisam ser atendidos para garantir uma configuração bem-sucedida.
+
+1. Tenancy no Oracle Cloud Infrastructure (OCI)
+
+- É necessário possuir acesso a um tenancy (conta Oracle Cloud).
+- O OKE está disponível em todas as regiões da OCI, então pode ser utilizado independentemente da localização.
+- O tenancy serve como a base de toda a configuração e implantação do cluster.
+
+2. Quotas (Service Limits)
+
+É fundamental verificar se o tenancy possui limites de recursos suficientes para suportar o cluster. Entre os principais:
+
+- Compute Instance Quota: quantidade de núcleos de CPU e memória disponíveis para instâncias de compute.
+
+  - Para um cluster básico, é necessário ao menos 1 instância compute.
+  - Para um cluster altamente disponível em uma região com 3 ADs (Availability Domains), são necessárias ao menos 3 instâncias compute (uma em cada AD).
+
+- Block Volume Quota: necessária para criar Persistent Volumes no Kubernetes.
+ 
+  - Cada persistent volume claim deve solicitar no mínimo 50 GB.
+
+- Load Balancer Quota: requerida caso serviços do cluster precisem expor aplicações por meio de balanceadores de carga.
+- VCN e Subnet Quota: deve haver disponibilidade de redes virtuais e sub-redes no tenancy para suportar a infraestrutura de cluster.
+
+3. Compartimento Dedicado (Compartment)
+
+- É recomendável criar um compartimento dedicado para os recursos do OKE.
+- Esse compartimento irá conter elementos como:
+
+  - Virtual Cloud Network (VCN)
+  - Subnets
+  - Internet Gateways
+  - Route Tables
+  - Security Lists
+
+- Boa prática: criar um compartimento por equipe, para facilitar organização e governança.
+
+4. Recursos de Rede (Networking)
+
+- A rede deve estar configurada antes da criação do cluster.
+- Inclui VCNs, subnets regionais (preferencial para alta disponibilidade), gateways, rotas e regras de segurança.
+- Durante a criação do cluster, pode-se optar por:
+
+  - Deixar o OKE criar e configurar automaticamente a rede.
+  - Utilizar recursos de rede já existentes (pré-configurados).
+
+5. Políticas e Permissões (IAM Policies)
+
+- O usuário precisa estar em um grupo com permissões adequadas para gerenciar OKE.
+- Opções:
+
+  - Fazer parte do grupo de Administradores do Tenancy.
+  - Fazer parte de um grupo com políticas específicas para o Container Engine for Kubernetes.
+
+- As políticas são fundamentais para definir quem pode criar, gerenciar e acessar clusters.
+
+6. Ferramentas de Acesso ao Cluster
+
+- É necessário o kubectl (Kubernetes CLI).
+
+  - Pode ser usado pelo OCI CloudShell ou instalado localmente.
+
+- Cada usuário deve configurar seu kubeconfig file para o cluster (não é compartilhável entre usuários).
+- Além disso, o usuário precisa de permissões adequadas (definidas via políticas IAM) para operar no cluster.
+
 # 6.  Policy Configuration for Cluster Creation and Deployment
 # 7.  Creating Kubernetes clusters Using Console Workflows
 # 8.  Network Resource Configuration for Custom Cluster Creation and Deployment
