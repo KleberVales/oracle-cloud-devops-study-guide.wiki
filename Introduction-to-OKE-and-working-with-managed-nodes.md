@@ -425,6 +425,71 @@ Os principais componentes incluem:
   - As regras podem ser somadas caso sejam configuradas em NSG + Security Lists.
 
 # 9.  Understanding network connectivity for pods running on worker nodes-I
+
+No Kubernetes, os pods precisam de endereços IP únicos e roteáveis para se comunicar:
+
+  - Entre si,
+  - Com o control plane do cluster,
+  - Com pods em outros clusters,
+  - Com serviços como armazenamento,
+  - E, em alguns casos, com a internet.
+
+Essa comunicação é viabilizada pelo Container Network Interface (CNI).
+
+### 1. O que é CNI?
+
+  - CNI (Container Network Interface) é uma especificação e conjunto de bibliotecas para configuração de redes em containers Linux.
+  - Ele permite que diferentes plugins sejam usados para atribuir IPs e configurar conexões de rede em pods.
+
+### 2. Papel dos CNI Plugins no Kubernetes
+
+  - Configuram interfaces de rede para os pods.
+  - Atribuem endereços IP e mantêm as conexões ativas.
+  - Cada tipo de rede usa um CNI plugin específico:
+     - VCN-native pod networking → OCI VCN-native CNI plugin
+     - Overlay network (ex.: Flannel) → Flannel CNI plugin
+
+⚠️ Importante: um cluster (ou node pool dentro dele) deve usar um único tipo de CNI plugin, e essa escolha não pode ser alterada após a criação do cluster.
+
+### 3. Gestão de versões do CNI Plugin
+
+  - Ao criar o cluster, ele usa a versão mais recente do plugin.
+  - É possível:
+     - Deixar a Oracle gerenciar automaticamente as atualizações, ou
+     - Optar por atualizações manuais, assumindo a responsabilidade de manter a versão alinhada com as necessidades do cluster.
+
+### 4. Flannel CNI Plugin
+
+  - Fornece uma rede overlay privada para pods.
+  - Não utiliza IPs do CIDR do VCN, permitindo melhor aproveitamento de endereços.
+  - Garante que pods se comuniquem dentro do cluster com isolamento e segurança.
+  - Compatibilidade:
+     - Funciona com managed node pools
+     - ❌ Não funciona com virtual node pools
+
+### 5. Como funciona o Flannel na prática
+
+  - Ao criar um cluster com Flannel:
+     - Você especifica CIDR block para os serviços Kubernetes.
+     - Também especifica CIDR block para os pods.
+  - Restrições importantes:
+     - O CIDR dos pods não pode sobrepor o CIDR de API endpoint, worker nodes ou load balancers.
+     - Cada worker node recebe um /25 CIDR block (128 endereços).
+         - 1 IP é reservado → 127 IPs disponíveis para pods por nó.
+         - Isso é suficiente, pois o limite de pods por nó é 110.
+
+### 6. Cluster Pod CIDR Block
+
+  - Define o espaço total de endereços disponíveis para pods no cluster.
+  - É configurado:
+     - Automaticamente no quick create, ou
+     - Explicitamente no custom create.
+   - Não pode ser alterado após a criação do cluster.
+   - Valor padrão: /16 CIDR block. 
+     - Suporta até 512 nós no cluster.
+   - Para mais de 512 nós → usar custom create com CIDR maior.
+
+
 # 10. Understanding network connectivity for pods running on worker nodes-II
 # 11. Examples-Network Resource Configuration for Cluster Creation and Deployment
 # 12. Demo: Create Cluster using custom settings in the 'Custom Create' workflow - Managed Nodes-I
