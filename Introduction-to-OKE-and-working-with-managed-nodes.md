@@ -1,4 +1,18 @@
 # 1.  Introduction OKE
+
+Oracle Cloud Infrastructure Container Engine for Kubernetes (OKE) é um serviço totalmente gerenciado, escalável e altamente disponível que permite implantar aplicações conteinerizadas na nuvem de forma simples e segura.
+
+Ele é construído sobre o Kubernetes — um sistema open source que facilita a implantação, o escalonamento e a gestão de aplicações em containers. OKE utiliza versões do Kubernetes certificadas pela CNCF (Cloud Native Computing Foundation), garantindo conformidade e confiabilidade. Além disso, o serviço é ISO-IEC 27001, 27017 e 27018 compliant, o que reforça os padrões de segurança.
+
+Características principais:
+
+- Flexibilidade: escolha entre executar aplicações em virtual nodes (serverless) ou em managed nodes.
+- Facilidade de criação: clusters podem ser criados pelo Console OCI ou via REST API.
+- Gestão simplificada: use ferramentas como kubectl, Kubernetes Dashboard e Kubernetes API para gerenciar os clusters.
+- Controle distribuído: os master/control plane nodes (etcd, API server, controller manager, etc.) são totalmente gerenciados pela Oracle, garantindo alta disponibilidade e autorrecuperação. Já os worker nodes ficam sob controle do usuário, que pode escolher os compute shapes e personalizar conforme sua necessidade.
+- Integração: OKE conecta-se com registries de containers, frameworks de CI/CD, soluções de rede, armazenamento e segurança.
+
+Benefícios:
 # 2.  Basic and Enhanced Kubernetes Cluester
 # 3.  Serverless Kubernetes with virtual nodes
 # 4.  Supported Images and Shapes for Worker Nodes
