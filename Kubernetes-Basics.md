@@ -81,32 +81,32 @@ Responsável por gerenciar e orquestrar o cluster, garantindo que o estado atual
 
 # 4 Kubernetes Components
 
-🔑 Principais Componentes
+### 🔑 Principais Componentes
 
-1. Node
+#### 1. Node
 - Menor unidade de hardware no Kubernetes.
 - Representa uma máquina de trabalho (VM ou física).
 - Contém o runtime de containers e pode executar múltiplos pods.
 
-2. Pod
+#### 2. Pod
 - Unidade básica do Kubernetes.
 - Agrupa containers, armazenamento e IP de rede.
 - Normalmente contém um container principal, mas pode ter sidecars (ex: logs, proxy).
 - Cada pod tem um IP privado, mas são efêmeros → se morrem, recebem novo IP.
 
-3. Service
+#### 3. Service
 - Cria um endpoint estável para acessar pods que mudam constantemente de IP.
 - Tipos de Service:
     - ClusterIP → Padrão, acessível apenas dentro do cluster.
     - NodePort → Expõe o serviço via IP do node + porta fixa.
     - LoadBalancer → Cria um balanceador de carga externo (ex.: OCI Load Balancer).
 
-4. Ingress
+#### 4. Ingress
 - Controla o roteamento de tráfego externo para múltiplos serviços.
 - Permite mapear domínios e rotas (ex.: /placeorder → Service A, /cancelorder → Service B).
 - Suporta protocolos seguros (HTTPS) e múltiplos serviços sob o mesmo IP.
 
-5. Deployment
+#### 5. Deployment
 - Objeto do Kubernetes para gerenciar réplicas de pods.
 - Permite:
    - Criar e atualizar pods automaticamente.
@@ -114,22 +114,22 @@ Responsável por gerenciar e orquestrar o cluster, garantindo que o estado atual
    - Fazer rollback de versões anteriores.
    - Fazer rolling updates sem downtime.
 
-6. ConfigMap
+#### 6. ConfigMap
 - Armazena variáveis de configuração em formato key-value.
 - Evita a necessidade de rebuildar imagens sempre que uma config muda.
 - Ex.: URLs de banco de dados, variáveis de ambiente.
 
-7. Secret
+#### 7. Secret
 - Similar ao ConfigMap, mas para dados sensíveis.
 - Ex.: senhas, tokens, chaves SSH.
 - Armazenados em formato base64 e usados com criptografia no cluster.
 
-8. Volumes
+#### 8. Volumes
 - Permitem persistência de dados, já que pods são efêmeros.
 - Dados armazenados em volumes sobrevivem à reinicialização de pods.
 - Usados, por exemplo, em bancos de dados.
 
-9. StatefulSets
+#### 9. StatefulSets
 - Usados para aplicações stateful (com estado), como MySQL, PostgreSQL, Oracle DB.
 - Garantem:
   - Identificadores de rede estáveis.
@@ -137,26 +137,26 @@ Responsável por gerenciar e orquestrar o cluster, garantindo que o estado atual
   - Escalonamento e atualizações ordenadas.
 - Ex.: em um cluster MySQL, apenas o pod primário recebe escritas, e os secundários são sincronizados.
 
-🔑 Control Plane Components
+### 🔑 Control Plane Components
 
 O Control Plane contém os principais serviços de gestão do cluster:
 
-1. API Server
+#### 1. API Server
 
   - Porta de entrada de todas as requisições externas (kubectl, REST API).
   - Faz autenticação e roteia chamadas para os demais componentes internos.
 
-2. etcd
+#### 2. etcd
 
   - Banco de dados key-value que armazena todo o estado do cluster.
   - Guarda configs, métricas e metadados de pods, serviços e deployments.
 
-3. Kube-scheduler
+#### 3. Kube-scheduler
 
   - Responsável por alocar pods em nodes.
   - Analisa limites de recursos, disponibilidade e requisitos declarados no manifesto YAML.
 
-4. Controller Manager
+#### 4. Controller Manager
 
 - Executa vários controladores que monitoram o estado do cluster:
   - Replication Controller
@@ -167,7 +167,7 @@ O Control Plane contém os principais serviços de gestão do cluster:
   - Job Controller
 - Corrige divergências entre estado atual e estado desejado.
 
-5. Cloud Controller Manager
+#### 5. Cloud Controller Manager
 
 - Introduzido no Kubernetes 1.6 (ainda em fase alpha).
 - Permite integração direta com provedores de nuvem (como OCI, AWS, GCP).
@@ -175,19 +175,19 @@ O Control Plane contém os principais serviços de gestão do cluster:
 
 --- 
 
-🔑 Worker Node Components
+### 🔑 Worker Node Components
 
 Os nodes executam os pods e têm três serviços principais:
 
-1. Kubelet
+#### 1. Kubelet
 - Gerencia os pods dentro do node.
 - Garante que os containers definidos nos manifestos estejam rodando e saudáveis.
 
-2. Kube-proxy
+#### 2. Kube-proxy
 - Atua como proxy de rede e load balancer interno.
 - Garante a comunicação entre pods e também entre pods e serviços.
 
-3. Container Runtime
+#### 3. Container Runtime
 - Responsável por executar os containers.
 - Kubernetes suporta runtimes compatíveis com OCI: Docker, CRI-O, rkt.
 
