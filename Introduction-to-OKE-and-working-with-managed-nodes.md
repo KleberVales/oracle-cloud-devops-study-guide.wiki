@@ -13,6 +13,12 @@ Características principais:
 - Integração: OKE conecta-se com registries de containers, frameworks de CI/CD, soluções de rede, armazenamento e segurança.
 
 Benefícios:
+
+- Simplifica a criação e manutenção de clusters Kubernetes, eliminando complexidade e custos de gestão de infraestrutura.
+- Garante visibilidade, controle e segurança para times DevOps.
+- Facilita a colaboração ao permitir gestão de acessos granulares em clusters de produção.
+- Integra a orquestração de containers com a infraestrutura avançada da Oracle Cloud, oferecendo desempenho consistente.
+
 # 2.  Basic and Enhanced Kubernetes Cluester
 # 3.  Serverless Kubernetes with virtual nodes
 # 4.  Supported Images and Shapes for Worker Nodes
