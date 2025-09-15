@@ -20,6 +20,33 @@ Benefícios:
 - Integra a orquestração de containers com a infraestrutura avançada da Oracle Cloud, oferecendo desempenho consistente.
 
 # 2.  Basic and Enhanced Kubernetes Cluester
+
+Ao criar um cluster no Oracle Container Engine for Kubernetes (OKE), você deve escolher entre dois tipos de cluster: Basic Cluster ou Enhanced Cluster. Cada um oferece níveis diferentes de funcionalidades, suporte e garantias.
+
+Basic Cluster
+
+- Suporta todas as funcionalidades essenciais do Kubernetes e do OKE.
+- Inclui um Service Level Objective (SLO), ou seja, a Oracle garante um nível mínimo de disponibilidade, mas não há SLA financeiro (sem compensação em caso de falha).
+- Não suporta:
+
+  - Virtual Node Pools.
+  - Configuração granular e gestão avançada de cluster add-ons.
+  - Workload Identity para segurança avançada.
+  - Escalabilidade para número maior de worker nodes.
+  - SLA financeiro para o Kubernetes API Server.
+
+- Enhanced Cluster
+
+  - Suporta todas as funcionalidades dos Basic Clusters e ainda adiciona recursos avançados:
+     - Virtual Nodes: simplificam o gerenciamento da infraestrutura, eliminando a necessidade de gerenciar manualmente worker nodes.
+     - Cluster Add-ons gerenciados: controle granular sobre add-ons (CoreDNS, kube-proxy, Kubernetes Dashboard, etc.), escolha de versões, ativação/desativação e updates automáticos.
+     - Escalabilidade aumentada: permite um número maior de worker nodes no mesmo cluster, reduzindo sobrecarga operacional e melhorando utilização de recursos.
+     - Workload Identity: integração com OCI IAM policies para que aplicações em pods possam acessar recursos OCI diretamente com permissões específicas.
+     - Monitoramento de segurança: OCI Audit registra todas as chamadas de API feitas pelos workloads Kubernetes.
+     - SLA financeiro: garante disponibilidade e uptime do Kubernetes API Server, com compensação em caso de falhas.
+
+
+
 # 3.  Serverless Kubernetes with virtual nodes
 # 4.  Supported Images and Shapes for Worker Nodes
 # 5.  Prerequisite to Create an OKE Cluster
