@@ -311,6 +311,56 @@ Além das obrigatórias, algumas políticas podem ampliar o controle e seguranç
   - Allow group <group-name> to use compute-capacity-reservations in <location>
 
 # 7.  Creating Kubernetes clusters Using Console Workflows
+
+A criação de clusters Kubernetes no Oracle Kubernetes Engine (OKE) pode ser feita de diferentes formas, dependendo do nível de controle e personalização desejado. O processo pode ser realizado via Console, CLI, API ou ainda com Resource Manager/Terraform.
+
+### 1. Pré-requisitos de Permissão
+
+- É necessário ser membro do grupo Administrators do tenancy ou estar em um grupo com as permissões adequadas configuradas por meio de políticas IAM.
+
+### 2. Quick Create Workflow
+
+O Quick Create é a maneira mais rápida de criar um cluster Kubernetes.
+
+  - Usa configurações padrão para acelerar o processo.
+  - Cria automaticamente os recursos de rede necessários:
+     - Sub-redes regionais para o endpoint da API do Kubernetes,
+     - Sub-redes para worker nodes,
+     - Sub-redes para load balancers.
+   - O load balancer recebe uma sub-rede pública.
+   - Para o endpoint da API e worker nodes, é possível escolher se as sub-redes serão públicas ou privadas.
+
+  👉 Esse método é ideal para quem deseja rapidez no provisionamento sem precisar configurar manualmente todos os recursos.
+
+### 3. Custom Create Workflow
+
+O Custom Create oferece maior controle e personalização.
+
+  - Permite configurar propriedades detalhadas do cluster, incluindo:
+     - Recursos de rede existentes (VCN, subnets, gateways etc.),
+     - Escolha entre sub-redes públicas ou privadas,
+     - Criptografia com chaves do Vault,
+     - Definições de node pools no momento da criação ou posteriormente.
+   - É possível criar um cluster sem node pools inicialmente, e adicioná-los depois.
+     - Essa abordagem é recomendada quando se deseja instalar Calico ou outro network policy provider antes da criação de pods, evitando retrabalho.
+
+  👉 Esse método é ideal para cenários mais complexos que exigem flexibilidade e controle total.
+
+### 4. Outras Formas de Criação de Clusters
+
+Além do console, é possível criar clusters por:
+
+  - CLI (Command Line Interface):
+     - Oferece comandos para configurar e gerenciar OKE diretamente pelo terminal.
+  - API (Application Programming Interface):
+     - Permite a criação de clusters por meio de chamadas a serviços REST.
+     - Compatível com vários SDKs (Java, Python, etc.).
+   - Terraform Modules / Resource Manager:
+     - OCI fornece módulos Terraform oficiais para OKE.
+     - Automatizam a configuração do cluster, reduzindo tempo e esforço.
+     - Podem ser usados via Resource Manager Stack no Console.
+
+
 # 8.  Network Resource Configuration for Custom Cluster Creation and Deployment
 # 9.  Understanding network connectivity for pods running on worker nodes-I
 # 10. Understanding network connectivity for pods running on worker nodes-II
