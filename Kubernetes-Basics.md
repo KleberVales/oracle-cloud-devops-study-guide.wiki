@@ -51,7 +51,7 @@ Kubernetes atua como um maestro de orquestra:
 
 
 
-# 3.  📌 Kubernetes Architecture and Main Components
+# 3.  📌 Kubernetes Architecture 
 
 🏗️ Cluster Architecture
 
@@ -60,6 +60,15 @@ Kubernetes atua como um maestro de orquestra:
   - Data Plane → Contém os worker nodes, que podem ser máquinas físicas ou virtuais.
 
 Os worker nodes executam pods, e dentro dos pods rodam containers. Esses containers usam imagens armazenadas em um registry (no caso da OCI, o Oracle Container Registry – OCIR).
+
+🏗️ Kubernetes Architecture
+
+Um cluster Kubernetes possui dois grandes blocos:
+  - Control Plane → responsável por gerenciar e orquestrar o cluster.
+  - Worker Nodes (Data Plane) → executam os pods e os containers.
+Um cluster pode conter um master node e vários worker nodes, e os clusters podem ser implantados tanto on-premises quanto na nuvem.
+
+# 4 Kubernetes Components
 
 🔑 Principais Componentes
 
@@ -117,18 +126,6 @@ Os worker nodes executam pods, e dentro dos pods rodam containers. Esses contain
   - Escalonamento e atualizações ordenadas.
 - Ex.: em um cluster MySQL, apenas o pod primário recebe escritas, e os secundários são sincronizados.
 
-
-
-
-# 4.  📌 Components of Kubernetes Architecture and Its Features
-
-🏗️ Kubernetes Architecture
-
-Um cluster Kubernetes possui dois grandes blocos:
-  - Control Plane → responsável por gerenciar e orquestrar o cluster.
-  - Worker Nodes (Data Plane) → executam os pods e os containers.
-Um cluster pode conter um master node e vários worker nodes, e os clusters podem ser implantados tanto on-premises quanto na nuvem.
-
 🔑 Control Plane Components
 
 O Control Plane contém os principais serviços de gestão do cluster:
@@ -183,6 +180,11 @@ Os nodes executam os pods e têm três serviços principais:
 - Responsável por executar os containers.
 - Kubernetes suporta runtimes compatíveis com OCI: Docker, CRI-O, rkt.
 
+
+
+
+# 5.  📌 Kubernetes Features
+
 ⚙️ Kubernetes Features
 
 Kubernetes oferece diversos recursos avançados para gerenciar aplicações em containers:
@@ -200,7 +202,7 @@ Kubernetes oferece diversos recursos avançados para gerenciar aplicações em c
 - Volume Management → garante persistência de dados mesmo que os pods sejam reiniciados.
 - Resource Usage Monitoring → monitora consumo de CPU, memória e custo associado.
 
-# 5.  Demo: Kubernetes Basic Commands - I
+# 6.  Demo: Kubernetes Basic Commands - I
 
 Ao trabalhar com Kubernetes, utilizamos principalmente a ferramenta de linha de comando kubectl.
 Com ela, é possível interagir com o cluster, inspecionar recursos, criar ou remover objetos e realizar operações de manutenção.
