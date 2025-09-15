@@ -4,7 +4,7 @@ Oracle Cloud Infrastructure Container Engine for Kubernetes (OKE) é um serviço
 
 Ele é construído sobre o Kubernetes — um sistema open source que facilita a implantação, o escalonamento e a gestão de aplicações em containers. OKE utiliza versões do Kubernetes certificadas pela CNCF (Cloud Native Computing Foundation), garantindo conformidade e confiabilidade. Além disso, o serviço é ISO-IEC 27001, 27017 e 27018 compliant, o que reforça os padrões de segurança.
 
-Características principais:
+### Características principais:
 
 - Flexibilidade: escolha entre executar aplicações em virtual nodes (serverless) ou em managed nodes.
 - Facilidade de criação: clusters podem ser criados pelo Console OCI ou via REST API.
@@ -12,7 +12,7 @@ Características principais:
 - Controle distribuído: os master/control plane nodes (etcd, API server, controller manager, etc.) são totalmente gerenciados pela Oracle, garantindo alta disponibilidade e autorrecuperação. Já os worker nodes ficam sob controle do usuário, que pode escolher os compute shapes e personalizar conforme sua necessidade.
 - Integração: OKE conecta-se com registries de containers, frameworks de CI/CD, soluções de rede, armazenamento e segurança.
 
-Benefícios:
+### Benefícios:
 
 - Simplifica a criação e manutenção de clusters Kubernetes, eliminando complexidade e custos de gestão de infraestrutura.
 - Garante visibilidade, controle e segurança para times DevOps.
@@ -23,7 +23,7 @@ Benefícios:
 
 Ao criar um cluster no Oracle Container Engine for Kubernetes (OKE), você deve escolher entre dois tipos de cluster: Basic Cluster ou Enhanced Cluster. Cada um oferece níveis diferentes de funcionalidades, suporte e garantias.
 
-Basic Cluster
+### Basic Cluster
 
 - Suporta todas as funcionalidades essenciais do Kubernetes e do OKE.
 - Inclui um Service Level Objective (SLO), ou seja, a Oracle garante um nível mínimo de disponibilidade, mas não há SLA financeiro (sem compensação em caso de falha).
@@ -56,7 +56,7 @@ Basic Cluster
 
 O OKE (Oracle Kubernetes Engine) oferece a possibilidade de executar Kubernetes em modo serverless através dos Virtual Nodes. Essa funcionalidade elimina a necessidade de gerenciar manualmente a infraestrutura de nós, permitindo que as equipes foquem exclusivamente nas aplicações.
 
-- Managed Nodes (para comparação)
+### Managed Nodes (para comparação)
 
 Antes de entender os Virtual Nodes, é importante lembrar como funcionam os Managed Nodes:
 
@@ -67,19 +67,19 @@ Antes de entender os Virtual Nodes, é importante lembrar como funcionam os Mana
     - Container Runtime (CRI-O ou containerd).
   - Permitem configurações personalizadas (ex: GPUs, NVMe, ARM/x86), mas exigem conhecimento técnico e manutenção constante.
 
-- Virtual Nodes
+### Virtual Nodes
 
   - São nós totalmente gerenciados e altamente disponíveis, que se apresentam ao Kubernetes como nós reais.
   - Baseados no projeto Virtual Kubelet da CNCF, que traduz a integração entre Kubernetes e OCI.
   - A Oracle é o primeiro grande provedor cloud a oferecer uma solução serverless Kubernetes totalmente gerenciada.
   - Localizados dentro de um único Availability Domain e Fault Domain no OCI.
 
-Componentes principais:
+### Componentes principais:
 
 1. Pod Management → gerenciamento do ciclo de vida dos pods é feito pelo Virtual Kubelet.
 2. Container Instance Management → execução dos containers utilizando instâncias de container do OCI.
 
-- Características e Benefícios
+### Características e Benefícios
 
   - Escalabilidade simplificada: suporta até 1.000 pods por Virtual Node (com expectativa de aumentar esse limite).
   - Custo otimizado: você paga apenas pelos recursos consumidos pelas aplicações, sem custos com infraestrutura ociosa.
@@ -91,7 +91,7 @@ Componentes principais:
 
 Ao criar um cluster no Oracle Kubernetes Engine (OKE), você pode personalizar os worker nodes escolhendo tanto a imagem do sistema operacional quanto a shape (configuração de CPU e memória). Essa flexibilidade permite adaptar o cluster às necessidades específicas da aplicação.
 
-- Imagens suportadas para Managed Nodes
+### Imagens suportadas para Managed Nodes
 
 OKE suporta diferentes tipos de imagens de Oracle Linux:
 
@@ -127,7 +127,7 @@ OKE suporta diferentes tipos de imagens de Oracle Linux:
     oci ce node-pool-options get
   ```
 
-- Shapes suportadas
+### Shapes suportadas
 
 As shapes definem o poder computacional dos worker nodes (CPU, memória e tipo de hardware).
 
