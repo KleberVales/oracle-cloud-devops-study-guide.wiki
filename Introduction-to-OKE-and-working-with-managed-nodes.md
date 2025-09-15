@@ -362,6 +362,68 @@ Além do console, é possível criar clusters por:
 
 
 # 8.  Network Resource Configuration for Custom Cluster Creation and Deployment
+
+Ao criar um cluster customizado no Oracle Kubernetes Engine (OKE), é essencial configurar corretamente os recursos de rede. Esses recursos garantem conectividade, segurança e funcionamento eficiente do ambiente.
+
+Os principais componentes incluem:
+
+### 1. VCN Configuration
+
+- Base do cluster: O VCN (Virtual Cloud Network) precisa ter um CIDR block amplo o suficiente (ex.: 10.0.0.0/16) para comportar API endpoint, worker nodes, pods e load balancers.
+- Subnets regionais: simplificam failover entre domínios de disponibilidade.
+- DNS: habilitar resolução de nomes no VCN é essencial para comunicação.
+- Gateways: dependendo de subnets públicas/privadas, serão necessários Internet Gateway, NAT Gateway ou ambos.
+- Route Tables: direcionam tráfego para gateways conforme necessário.
+
+### 2. Subnet Configuration
+
+  - Cada cluster precisa de múltiplas subnets:
+     - Subnet para Kubernetes API endpoint
+     - Subnet para worker nodes
+     - 1 ou 2 subnets para load balancers (públicas ou privadas)
+     - Subnet para pods
+     - Opcional: subnet para bastion
+   - As CIDR blocks das subnets não devem sobrepor o espaço dos pods.
+
+### 3. Internet Gateway
+
+  - Necessário quando subnets públicas (worker nodes, API endpoint, load balancers) precisam de acesso à internet.
+  - Configurado na route table com destino 0.0.0.0/0.
+
+### 4. NAT Gateway
+
+  - Usado por subnets privadas que ainda precisam acessar a internet (ex.: para updates).
+  - Permite saída segura para internet, sem expor recursos internos.
+  - Adicionado na route table com destino 0.0.0.0/0.
+
+### 5. Service Gateway
+
+  - Essencial para clusters com subnets privadas que precisam acessar serviços da Oracle (ex.: Object Storage).
+  - Configurado na mesma VCN do cluster, apontando para All region services in Oracle Services Network.
+  - Route table deve incluir regra direcionando tráfego de serviços para o Service Gateway.
+
+### 6. Route Table Configuration
+
+  - Subnets públicas (worker nodes, load balancers, API endpoint): rota para Internet Gateway (0.0.0.0/0).
+  - Subnets privadas: rota para NAT Gateway (0.0.0.0/0) + Service Gateway (Oracle services).
+  - Pods: se estiverem em subnets privadas com VCN-native CNI plugin, precisam de rota para NAT Gateway e Service Gateway.
+
+### 7. DHCP Options
+
+  - Configurar DHCP com DNS type = Internet and VCN resolver.
+  - Configuração padrão já atende a maioria dos casos.
+
+### 8. Security Rules
+
+  - Definidas em Network Security Groups (NSG) (recomendado) ou em Security Lists.
+  - Necessário garantir regras de ingress e egress adequadas para:
+     - Kubernetes API endpoint
+     - Worker nodes
+     - Pods (com VCN-native networking)
+     - Load balancers
+     - Bastion (quando aplicável)
+  - As regras podem ser somadas caso sejam configuradas em NSG + Security Lists.
+
 # 9.  Understanding network connectivity for pods running on worker nodes-I
 # 10. Understanding network connectivity for pods running on worker nodes-II
 # 11. Examples-Network Resource Configuration for Cluster Creation and Deployment
