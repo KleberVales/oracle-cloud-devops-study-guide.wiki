@@ -90,6 +90,79 @@ Componentes principais:
 # 4.  Supported Images and Shapes for Worker Nodes
 
 Ao criar um cluster no Oracle Kubernetes Engine (OKE), você pode personalizar os worker nodes escolhendo tanto a imagem do sistema operacional quanto a shape (configuração de CPU e memória). Essa flexibilidade permite adaptar o cluster às necessidades específicas da aplicação.
+
+- Imagens suportadas para Managed Nodes
+
+OKE suporta diferentes tipos de imagens de Oracle Linux:
+
+1. Platform Images
+
+  - Imagens fornecidas pela Oracle contendo apenas o sistema operacional.
+  - Durante o primeiro boot, o OKE instala e configura o software necessário.
+  - Exemplos: Oracle Linux 8.5, Oracle Linux 7.9.
+  - Não trazem referência explícita a Kubernetes ou “OKE” no nome.
+
+2. OKE Images
+
+  - Baseadas nas platform images, mas otimizadas para uso em clusters OKE.
+  - Já vêm pré-configuradas com os pacotes necessários.
+  - Reduzem significativamente o tempo de provisionamento de nós (até pela metade comparado às platform images).
+  - Nome segue o formato:
+
+  ```php-template
+    <platform-image-name>-OKE-<kubernetes-version>-<OKE-build-number>
+  ```
+    Exemplo: Oracle-Linux-8.7-Gen2-GPU-OKE-1.25.4-549.
+    - Devem sempre corresponder à versão do Kubernetes usada no node pool.
+
+3. Custom Images
+
+  - Criadas pelo usuário a partir de platform ou OKE images.
+  - Permitem incluir configurações adicionais, software específico ou personalizações.
+  - Devem conter Oracle Linux como base e acesso a um repositório yum.
+  - O Kubernetes é instalado pelo OKE durante o provisionamento, podendo alterar algumas configurações do kernel.
+  - Suporte apenas para imagens retornadas pelo comando:
+
+  ```pgsql
+    oci ce node-pool-options get
+  ```
+
+- Shapes suportadas
+
+As shapes definem o poder computacional dos worker nodes (CPU, memória e tipo de hardware).
+
+- Managed Nodes
+
+  - Suportadas:
+    - Flexible shapes (exceto burstable como VM.Standard.E3.Flex)
+    - Bare metal shapes (standard e GPU)
+    - HPC shapes (exceto RDMA networks)
+    - VM shapes (standard, GPU e Dense I/O)
+
+  - Não suportadas:
+    - Dedicated VM host shapes
+    - Micro VM shapes
+    - Bare metal HPC shapes em RDMA networks
+    - Burstable flexible shapes (VM.Standard.E3.Flex)
+
+- Virtual Nodes
+
+   - Suportadas:
+     - Pod.Standard.A1.Flex
+     - Pod.Standard.E3.Flex
+     - Pod.Standard.E4.Flex
+
+  - Não suportadas:
+    - Todas as outras shapes fora da lista acima.
+
+Para consultar as shapes disponíveis no seu tenancy:
+
+```bash
+
+oci ce node-pool-options get --node-pool-options-id all
+
+```
+
 # 5.  Prerequisite to Create an OKE Cluster
 # 6.  Policy Configuration for Cluster Creation and Deployment
 # 7.  Creating Kubernetes clusters Using Console Workflows
