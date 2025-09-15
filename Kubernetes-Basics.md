@@ -53,20 +53,31 @@ Kubernetes atua como um maestro de orquestra:
 
 # 3.  📌 Kubernetes Architecture 
 
-🏗️ Cluster Architecture
+A arquitetura do Kubernetes é composta por dois planos principais que trabalham juntos para garantir o funcionamento e a escalabilidade do cluster.
 
-- Um cluster Kubernetes possui dois planos principais:
-  - Control Plane → Responsável por gerenciar o cluster, garantindo o “estado desejado”.
-  - Data Plane → Contém os worker nodes, que podem ser máquinas físicas ou virtuais.
+### 🏗️ 1. Cluster Architecture
 
-Os worker nodes executam pods, e dentro dos pods rodam containers. Esses containers usam imagens armazenadas em um registry (no caso da OCI, o Oracle Container Registry – OCIR).
+#### 🔹 Control Plane
 
-🏗️ Kubernetes Architecture
+- kube-apiserver
+- etcd
+- kube-scheduler
+- kube-controller-manager
 
-Um cluster Kubernetes possui dois grandes blocos:
-  - Control Plane → responsável por gerenciar e orquestrar o cluster.
-  - Worker Nodes (Data Plane) → executam os pods e os containers.
-Um cluster pode conter um master node e vários worker nodes, e os clusters podem ser implantados tanto on-premises quanto na nuvem.
+#### 🔹 Data Plane (Worker Nodes)
+
+Contém os nós de trabalho, que podem ser máquinas físicas ou virtuais. Cada worker node:
+
+- Executa pods, que são unidades básicas de execução
+- Dentro dos pods, rodam os containers
+- Os containers utilizam imagens armazenadas em registries, como o Oracle Container Registry (OCIR) no caso da OCI
+
+### 🧭 Implantação
+
+- Um cluster pode conter um master node (Control Plane) e vários worker nodes (Data Plane)
+- Pode ser implantado on-premises ou em provedores de nuvem, como a Oracle Cloud Infrastructure (OCI)
+
+Responsável por gerenciar e orquestrar o cluster, garantindo que o estado atual dos recursos corresponda ao estado desejado. Ele inclui componentes como:
 
 # 4 Kubernetes Components
 
