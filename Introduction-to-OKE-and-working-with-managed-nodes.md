@@ -231,6 +231,85 @@ Antes de criar um OKE (Oracle Kubernetes Engine) Cluster, alguns pré-requisitos
 - Além disso, o usuário precisa de permissões adequadas (definidas via políticas IAM) para operar no cluster.
 
 # 6.  Policy Configuration for Cluster Creation and Deployment
+
+Para criar e gerenciar clusters no Oracle Kubernetes Engine (OKE), é necessário configurar políticas no OCI Identity and Access Management (IAM). Essas políticas definem quais grupos de usuários podem realizar ações específicas em recursos relacionados ao cluster.
+
+1. Admin Group (Padrão do Tenancy)
+
+- Quando um tenancy é criado, o grupo Administrators é configurado automaticamente.
+- Usuários desse grupo possuem permissões amplas e podem gerenciar recursos sem a necessidade de políticas adicionais.
+
+2. Políticas para Usuários Fora do Grupo Administrators
+
+- Caso seja necessário conceder permissões a outros grupos, devem ser criadas políticas específicas.
+- Essas políticas permitem que grupos:
+
+  - Criem, atualizem e excluam clusters e node pools.
+  - Gerenciem instâncias, redes e IPs.
+  - Configurem recursos de rede associados ao OKE.
+
+3. Políticas Obrigatórias (Required Policies)
+
+Exemplos de políticas essenciais:
+
+- Allow group <group-name> to manage instance-family in <location>
+- Allow group <group-name> to use subnets in <location>
+- Allow group <group-name> to read virtual-network-family in <location>
+- Allow group <group-name> to use network-security-groups in <location>
+- Allow group <group-name> to use vnics in <location>
+- Allow group <group-name> to inspect compartments in <location>
+- Allow group <group-name> to use private-ips in <location>
+- Allow group <group-name> to manage public-ips in <location>
+
+📌 Observações:
+
+- <group-name> deve ser substituído pelo nome do grupo de usuários.
+- <location> pode ser tenancy (raiz) ou um compartimento específico.
+- Para VCN-native clusters: use private-ips é obrigatório.
+- Para clusters com API endpoint público, também são necessárias permissões de use vnics, use private-ips e manage public-ips.
+
+4. Política Global (Catch-all Policy)
+
+Uma política mais ampla pode ser configurada para simplificar permissões:
+
+- Allow group <group-name> to manage cluster-family in <location>
+
+Essa política garante acesso administrativo completo aos recursos relacionados a clusters.
+
+5. Permissões para Criação Automática de Rede (Quick Create)
+
+Se for permitido que usuários criem clusters com rede automática via Quick Create, é necessário conceder:
+
+- Allow group <group-name> to manage vcns in <location>
+- Allow group <group-name> to manage subnets in <location>
+- Allow group <group-name> to manage internet-gateways in <location>
+- Allow group <group-name> to manage nat-gateways in <location>
+- Allow group <group-name> to manage route-tables in <location>
+- Allow group <group-name> to manage security-lists in <location>
+
+6. Políticas Opcionais (Optional Policies)
+
+Além das obrigatórias, algumas políticas podem ampliar o controle e segurança:
+
+- Cloud Shell:
+  - Allow group <group-name> to use cloud-shell in tenancy
+
+- Vault e Criptografia:
+  - Allow group <group-name> to read vaults in <location>
+  - Allow group <group-name> to read keys in <location>
+
+- Clusters e Node Pools:
+  - Allow group <group-name> to inspect clusters in <location>
+  - Allow group <group-name> to use cluster-node-pools in <location>
+  - Allow group <group-name> to read cluster-work-requests in <location>
+
+- Service Gateway:
+  - Allow group <group-name> to manage service-gateways in <location>
+  - Permite que os nós do cluster acessem recursos dentro da região sem expor tráfego à internet pública.
+
+- Capacity Reservation:
+  - Allow group <group-name> to use compute-capacity-reservations in <location>
+
 # 7.  Creating Kubernetes clusters Using Console Workflows
 # 8.  Network Resource Configuration for Custom Cluster Creation and Deployment
 # 9.  Understanding network connectivity for pods running on worker nodes-I
