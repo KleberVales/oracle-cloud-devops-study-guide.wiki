@@ -45,6 +45,11 @@ Basic Cluster
      - Monitoramento de segurança: OCI Audit registra todas as chamadas de API feitas pelos workloads Kubernetes.
      - SLA financeiro: garante disponibilidade e uptime do Kubernetes API Server, com compensação em caso de falhas.
 
+- Pontos importantes na criação de clusters
+  - Via Console: por padrão, um novo cluster é criado como Enhanced, a menos que seja explicitamente configurado como Basic.
+  - Via CLI ou API: por padrão, novos clusters são Basic, a menos que você especifique Enhanced.
+  - É possível atualizar um Basic Cluster para Enhanced, mas não é possível fazer downgrade de Enhanced para Basic.
+
 
 
 # 3.  Serverless Kubernetes with virtual nodes
