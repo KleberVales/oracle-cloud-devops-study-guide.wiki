@@ -491,6 +491,63 @@ Essa comunicação é viabilizada pelo Container Network Interface (CNI).
 
 
 # 10. Understanding network connectivity for pods running on worker nodes-II
+
+### OCI VCN-native Pod Networking CNI Plugin
+
+O VCN-native pod networking CNI plugin da Oracle Cloud Infrastructure (OCI) é usado para otimizar a conectividade de rede dos pods em clusters Kubernetes. Ele permite que os pods usem endereços IP privados exclusivos diretamente das subnets da VCN, facilitando a comunicação entre pods, serviços e recursos OCI.
+
+### Estrutura de Sub-redes
+
+#### 1. Dual Subnet Configuration
+
+  - Worker nodes são conectados a duas subnets diferentes na configuração do node pool.
+  - Cria um ambiente de rede mais flexível.
+
+#### 2. Worker Node Subnet
+
+  - Facilita comunicação entre processos do control plane (kube-apiserver, kube-controller-manager, kube-scheduler) e processos do worker node (kubelet, kube-proxy).
+  - Pode ser pública ou privada.
+
+#### 3. Pod Subnet
+
+  - Habilita comunicação pod-to-pod e acesso direto a pods via private pod IPs.
+  - Deve ser uma subnet regional.
+  - Permite comunicação com serviços OCI (via Service Gateway) e com a internet (via NAT Gateway).
+
+### Funcionamento
+
+  - Cada worker node tem uma primary VNIC com endereço IP principal.
+  - Pode possuir secondary VNICs, cada uma com múltiplos secondary IPs.
+  - Pods usam secondary IPs atribuídos a partir de uma VNIC.
+  - Cada VNIC suporta até 31 secondary IPs, o que impacta diretamente o número de pods por nó.
+
+### Considerações Importantes
+
+  - Suportado em node pools virtuais e gerenciados.
+  - Requer Kubernetes 1.22 ou superior.
+  - OKE images lançadas antes de junho de 2022 não devem ser usadas.
+  - Compatível com service meshes como OCI Service Mesh, Istio e Linkerd (atualmente suportado em Oracle Linux 7, suporte ao OL8 está planejado).
+  - Worker nodes precisam estar em Kubernetes 1.26+ para service mesh.
+
+### Segurança
+
+  - É necessário configurar security rules específicas para subnets de pods e worker nodes.
+  - As regras de ingress e egress devem ser definidas conforme a documentação oficial da OCI.
+
+### Atualizações do Plugin
+
+  - O plugin recebe atualizações periódicas.
+  - Atualização pode ser:
+      - Automática (padrão, feita pela Oracle).
+      - Manual (administrador escolhe a versão).
+  - Atualizações só são aplicadas após reinicialização dos worker nodes.
+  - Para verificar se há updates pendentes:
+   ```bash
+     kubectl logs -n kube-system daemonset/vcn-ip-native-cni
+   ```
+  - Se houver saída → updates pendentes (serão aplicados no próximo reboot).
+  - Se não houver saída → nenhuma atualização pendente.
+
 # 11. Examples-Network Resource Configuration for Cluster Creation and Deployment
 # 12. Demo: Create Cluster using custom settings in the 'Custom Create' workflow - Managed Nodes-I
 # 13. Demo: Create Cluster using custom settings in the 'Custom Create' workflow - Managed Nodes-II
