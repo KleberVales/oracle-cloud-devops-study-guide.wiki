@@ -137,6 +137,7 @@ Responsável por gerenciar e orquestrar o cluster, garantindo que o estado atual
   - Escalonamento e atualizações ordenadas.
 - Ex.: em um cluster MySQL, apenas o pod primário recebe escritas, e os secundários são sincronizados.
 
+--- 
 ### 🔑 Control Plane Components
 
 O Control Plane contém os principais serviços de gestão do cluster:
