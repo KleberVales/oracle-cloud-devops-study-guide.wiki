@@ -237,5 +237,40 @@ Sempre proteger a chave privada e aplicar as permissões corretas.
 
 ### 🛠️ Passos do Administrador do Cluster
 
+- Criar um bastion no OCI Console.
+- Definir propriedades:
+  - CIDR Block Allow List (ex.: 0.0.0.0/0 ou faixas restritas de IPs).
+- Compartilhar o OCID do bastion com os cluster users.
+- Configurar IAM Policies para limitar os recursos acessíveis (ex.: apenas API endpoint, sem acesso SSH aos worker nodes).
+
+### 📄 Exemplo de Policy para Cluster Users
+
+Permite criar, conectar e encerrar sessões de bastion para acessar o Kubernetes API endpoint na porta 6443:
+
+```text
+
+Allow group cluster-users to manage bastion-session in compartment ABC 
+where target.subnet.id = 'ocid1.subnet.oc1..xxxxx' 
+and target.port = 6443
+
+```
+
+### 👩‍💻 Passos do Cluster User
+
+- Criar o kubeconfig file para o cluster (via OCI CLI).
+- Editar o kubeconfig → atualizar a linha server: com o IP e porta (6443).
+- Criar uma bastion session (via Console ou CLI).
+- Obter o comando SSH Tunnel (inclui chave privada, porta local, session IP e porta).
+- Executar o comando SSH Tunnel no local terminal ou Cloud Shell.
+
+➡️ A partir daí, comandos kubectl podem ser executados até o timeout da sessão.
+
+### ✅ Resumo
+
+- O OCI Bastion Service garante acesso seguro ao API endpoint e aos worker nodes em private subnets.
+- Administradores configuram a rede, políticas e bastion.
+- Usuários criam sessões seguras via bastion para operar no cluster com kubectl.
+
 
 # 5. Setting Up a Bastion for Cluster Access-II
+
