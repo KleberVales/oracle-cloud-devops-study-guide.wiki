@@ -59,6 +59,9 @@ A arquitetura do Kubernetes é composta por dois planos principais que trabalham
 
 #### 🔹 Control Plane
 
+Control Plane é a camada de gerenciamento do cluster.
+Enquanto o Data Plane (Worker Nodes) executa as aplicações, o Control Plane é quem toma as decisões e coordena tudo.
+
 - kube-apiserver
 - etcd
 - kube-scheduler
