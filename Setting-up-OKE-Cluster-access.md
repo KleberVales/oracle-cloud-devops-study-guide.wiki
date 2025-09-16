@@ -169,4 +169,73 @@ Sempre proteger a chave privada e aplicar as permissões corretas.
 
 
 # 4. Setting Up a Bastion for Cluster Access-I
+
+### 📌 Por que usar Bastion?
+
+- Para executar operações no cluster com kubectl ou acessar os worker nodes, é necessário acesso ao Kubernetes API endpoint.
+- Quando o endpoint e os nós estão em private subnets, regras de segurança podem impedir o acesso direto.
+- O OCI Bastion Service resolve isso, oferecendo um gateway seguro, controlado e auditado para acessar recursos no VCN.
+
+### 🔑 O que é o OCI Bastion Service?
+
+- Implanta um bastion host dentro do VCN, funcionando como intermediário para conexões SSH.
+- Permite acesso seguro a:
+   - Compute Instances
+   - OKE Clusters (API Endpoint e Worker Nodes)
+   - Databases
+- Suporta Private Endpoints, garantindo que recursos em private subnets sejam acessíveis com segurança.
+- Possui controles granulares de acesso, permitindo que apenas usuários autorizados utilizem o bastion.
+
+### 👥 Responsabilidades
+
+- VCN Administrator
+   - Criação de VCN, subnets e security rules (para o cluster e para o bastion).
+
+- Cluster Administrator
+  - Criação e gerenciamento do bastion.
+  - Configuração de acesso ao Kubernetes API endpoint e worker nodes.
+  - Criação de bastion sessions.
+
+- Cluster User
+  - Criação de bastion sessions para acessar o Cluster API endpoint.
+
+⚠️ IAM Policies são fundamentais para permitir que cada grupo execute suas operações.
+
+### 🔐 IAM Policies – Exemplos
+
+- Security Admins (gerenciam o bastion):
+  - manage bastion-family
+  - manage virtual-network-family
+  - read instance-family
+  - read instance-agent-plugins
+  - inspect work-requests
+
+- Bastion Users (criam e usam sessões):
+  - use bastions in tenancy
+  - read instances
+  - read vcn
+  - manage bastion-session
+  - read subnets
+  - read instance-agent-plugins
+  - read vnic-attachments
+  - read vnics
+
+- Fine-grained policies (ex.: acesso restrito a um host com um usuário específico):
+  - Exemplo: restringir sessão ao usuário do SO (session_username) em um compute instance alvo.
+
+- Security Auditors (somente leitura):
+  - read bastion-family
+  - inspect tenancy
+
+### ⚙️ Configuração de Rede
+
+- Criar uma private subnet para o bastion no mesmo VCN do cluster.
+- Adicionar regras de segurança:
+   - Egress → TCP/6443 do bastion para o subnet do Kubernetes API endpoint.
+   - Ingress → TCP/6443 no subnet do API endpoint para permitir tráfego do bastion.
+- Isso garante comunicação entre o bastion e o Kubernetes API endpoint.
+
+### 🛠️ Passos do Administrador do Cluster
+
+
 # 5. Setting Up a Bastion for Cluster Access-II
