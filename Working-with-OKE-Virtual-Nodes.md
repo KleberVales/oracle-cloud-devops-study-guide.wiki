@@ -1,4 +1,4 @@
-# Comparing Virtual Nodes with Managed Nodes
+# Comparando Nós Virtuais com Nós Gerenciados
 
 Ao criar um node pool no Oracle Container Engine for Kubernetes (OKE), é possível escolher entre Managed Nodes ou Virtual Nodes. Embora ambos suportem a execução de aplicações em contêiner, existem diferenças importantes em termos de gerenciamento, escalabilidade, rede e custos.
 
@@ -76,5 +76,5 @@ Pod Networking | Suporta Flannel + VCN-Native | Apenas VCN-Native (1 VNIC)
 Escalabilidade | Manual + autoscaling opcional | Automática (até 500 pods/virtual node)
 Custo | Instâncias de compute provisionadas | Recursos consumidos por pod
 
-# Prerequisite to configure cluster with Virtual Nodes
-# Virtual Node and Pool Management and Resouce Allocation
+# Pré-requisitos para configurar cluster com Nós Virtuais
+# Gerenciamento de Nós Virtuais e Pools e Alocação de Recursos
