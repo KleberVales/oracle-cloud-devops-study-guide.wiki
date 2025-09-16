@@ -65,6 +65,8 @@ Ao criar um node pool no Oracle Container Engine for Kubernetes (OKE), é possí
 - Virtual Nodes
    - Cobrança baseada no consumo exato de recursos por pod (CPU e memória).
 
+### ✅ Resumo
+
 Aspecto | Managed Nodes | Virtual Nodes
 -- | -- | --
 Gestão | Usuário administra nós, upgrades e capacidade | OCI gerencia upgrades, patches e capacidade
