@@ -92,11 +92,6 @@ Responsável por gerenciar e orquestrar o cluster, garantindo que o estado atual
 
 ### Aplicação no cluster (objetos lógicos)
 
-#### 1. Node
-- Menor unidade de hardware no Kubernetes.
-- Representa uma máquina de trabalho (VM ou física).
-- Contém o runtime de containers e pode executar múltiplos pods.
-
 #### 2. Pod
 - Unidade básica do Kubernetes.
 - Agrupa containers, armazenamento e IP de rede.
