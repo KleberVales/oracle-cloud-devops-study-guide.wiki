@@ -274,3 +274,72 @@ and target.port = 6443
 
 # 5. Setting Up a Bastion for Cluster Access-II
 
+### 📌 Contexto
+
+Nesta segunda parte, o foco está em habilitar o acesso SSH aos worker nodes do cluster por meio do OCI Bastion Service.
+Enquanto a primeira parte abordou o acesso ao Kubernetes API endpoint, agora veremos como configurar o bastion para permitir a gestão direta dos nós.
+
+### 👥 Responsabilidades e Etapas
+
+#### 🔹 VCN Administrator
+
+Responsável por configurar a rede de forma que o bastion possa intermediar conexões SSH para os worker nodes.
+
+Passos:
+
+- Criar uma subnet para o bastion dentro do mesmo VCN do cluster.
+
+  - Se já existir uma subnet configurada para o bastion acessar o API endpoint, ela pode ser reutilizada.
+
+- Configurar regras de segurança:
+
+  - Egress Rule (TCP/22) → Permitir tráfego da subnet do bastion para a subnet dos worker nodes (SSH).
+  - Ingress Rule (TCP/22) → Permitir tráfego de entrada na subnet dos worker nodes proveniente do bastion.
+
+#### 🔹 Cluster Administrator
+
+Responsável por habilitar os nós e criar o bastion.
+
+Passos:
+
+- Habilitar o bastion agent no worker node (via Console).
+  - Aguardar até 10 minutos para que o plugin seja ativado.
+  - Confirmar que o status do Bastion Plugin esteja como Running antes de prosseguir.
+
+- Criar o bastion:
+  - Definir nome, VCN, subnet e CIDR Block Allow List.
+  - Compartilhar o OCID do bastion com os usuários do cluster.
+
+- Configurar IAM Policies para que os usuários tenham permissão de criar sessões e utilizar o bastion.
+  - Caso necessário, restringir as permissões para limitar o escopo de acesso aos recursos.
+
+#### 🔹 Cluster User
+
+Responsável por iniciar sessões bastion e realizar o acesso via SSH.
+
+Passos:
+
+- Criar bastion session (via Console ou CLI).
+  - Sessão será vinculada ao bastion e ao worker node alvo.
+
+- Obter o comando SSH Tunnel (Console ou CLI).
+  - O comando inclui parâmetros como chave privada, endereço de destino e porta (22).
+
+- Executar o comando SSH Tunnel:
+  - Pode ser rodado na estação de trabalho local ou no Cloud Shell.
+  - Se necessário, substituir a chave privada no comando pelo caminho correto do arquivo .pem utilizado.
+
+- Após estabelecer o túnel, o usuário terá acesso direto via SSH ao worker node, válido até o timeout da sessão.
+
+### ✅ Benefícios
+
+- O bastion atua como intermediário seguro para SSH.
+- Permite auditoria e controle de acesso aos worker nodes.
+- Garante que somente usuários autorizados consigam interagir com os nós, reduzindo exposição da infraestrutura.
+
+### 📌 Resumo Final
+
+- VCN Admin → Configura a rede e regras de segurança.
+- Cluster Admin → Ativa bastion agent, cria o bastion e define políticas IAM.
+- Cluster User → Cria sessão, executa SSH Tunnel e acessa os worker nodes.
+
