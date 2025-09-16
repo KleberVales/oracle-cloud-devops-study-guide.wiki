@@ -1,4 +1,4 @@
-# 1.  Introduction OKE
+# 1.  Introdução ao OKE
 
 Oracle Cloud Infrastructure Container Engine for Kubernetes (OKE) é um serviço totalmente gerenciado, escalável e altamente disponível que permite implantar aplicações conteinerizadas na nuvem de forma simples e segura.
 
@@ -19,7 +19,7 @@ Ele é construído sobre o Kubernetes — um sistema open source que facilita a 
 - Facilita a colaboração ao permitir gestão de acessos granulares em clusters de produção.
 - Integra a orquestração de containers com a infraestrutura avançada da Oracle Cloud, oferecendo desempenho consistente.
 
-# 2.  Basic and Enhanced Kubernetes Cluester
+# 2. Cluster Kubernetes Básico e Avançado
 
 Ao criar um cluster no Oracle Container Engine for Kubernetes (OKE), você deve escolher entre dois tipos de cluster: Basic Cluster ou Enhanced Cluster. Cada um oferece níveis diferentes de funcionalidades, suporte e garantias.
 
@@ -52,7 +52,7 @@ Ao criar um cluster no Oracle Container Engine for Kubernetes (OKE), você deve 
 
 
 
-# 3.  Serverless Kubernetes with virtual nodes
+# 3. Kubernetes Serverless com Nós Virtuais
 
 O OKE (Oracle Kubernetes Engine) oferece a possibilidade de executar Kubernetes em modo serverless através dos Virtual Nodes. Essa funcionalidade elimina a necessidade de gerenciar manualmente a infraestrutura de nós, permitindo que as equipes foquem exclusivamente nas aplicações.
 
@@ -87,7 +87,7 @@ Antes de entender os Virtual Nodes, é importante lembrar como funcionam os Mana
   - Foco no aplicativo: elimina a preocupação com upgrades, troubleshooting ou capacidade de nós.
   - Serverless Kubernetes Experience: oferece elasticidade nativa e isolamento forte através das Container Instances do OCI.
 
-# 4.  Supported Images and Shapes for Worker Nodes
+# 4. Imagens e Shapes Suportados para Nós de Trabalho
 
 Ao criar um cluster no Oracle Kubernetes Engine (OKE), você pode personalizar os worker nodes escolhendo tanto a imagem do sistema operacional quanto a shape (configuração de CPU e memória). Essa flexibilidade permite adaptar o cluster às necessidades específicas da aplicação.
 
@@ -163,7 +163,7 @@ oci ce node-pool-options get --node-pool-options-id all
 
 ```
 
-# 5.  Prerequisite to Create an OKE Cluster
+# 5. Pré-requisitos para Criar um Cluster OKE
 
 Antes de criar um OKE (Oracle Kubernetes Engine) Cluster, alguns pré-requisitos fundamentais precisam ser atendidos para garantir uma configuração bem-sucedida.
 
@@ -230,7 +230,7 @@ Antes de criar um OKE (Oracle Kubernetes Engine) Cluster, alguns pré-requisitos
 - Cada usuário deve configurar seu kubeconfig file para o cluster (não é compartilhável entre usuários).
 - Além disso, o usuário precisa de permissões adequadas (definidas via políticas IAM) para operar no cluster.
 
-# 6.  Policy Configuration for Cluster Creation and Deployment
+# 6. Configuração de Políticas para Criação e Implantação de Clusters
 
 Para criar e gerenciar clusters no Oracle Kubernetes Engine (OKE), é necessário configurar políticas no OCI Identity and Access Management (IAM). Essas políticas definem quais grupos de usuários podem realizar ações específicas em recursos relacionados ao cluster.
 
@@ -310,7 +310,7 @@ Além das obrigatórias, algumas políticas podem ampliar o controle e seguranç
 - Capacity Reservation:
   - Allow group <group-name> to use compute-capacity-reservations in <location>
 
-# 7.  Creating Kubernetes clusters Using Console Workflows
+# 7.  Criando Clusters Kubernetes Usando Workflows do Console
 
 A criação de clusters Kubernetes no Oracle Kubernetes Engine (OKE) pode ser feita de diferentes formas, dependendo do nível de controle e personalização desejado. O processo pode ser realizado via Console, CLI, API ou ainda com Resource Manager/Terraform.
 
@@ -361,7 +361,7 @@ Além do console, é possível criar clusters por:
      - Podem ser usados via Resource Manager Stack no Console.
 
 
-# 8.  Network Resource Configuration for Custom Cluster Creation and Deployment
+# 8. Configuração de Recursos de Rede para Criação e Implantação Personalizada de Clusters
 
 Ao criar um cluster customizado no Oracle Kubernetes Engine (OKE), é essencial configurar corretamente os recursos de rede. Esses recursos garantem conectividade, segurança e funcionamento eficiente do ambiente.
 
@@ -424,7 +424,7 @@ Os principais componentes incluem:
      - Bastion (quando aplicável)
   - As regras podem ser somadas caso sejam configuradas em NSG + Security Lists.
 
-# 9.  Understanding network connectivity for pods running on worker nodes-I
+# 9. Entendendo a Conectividade de Rede para Pods em Nós de Trabalho – Parte I
 
 No Kubernetes, os pods precisam de endereços IP únicos e roteáveis para se comunicar:
 
@@ -490,7 +490,7 @@ Essa comunicação é viabilizada pelo Container Network Interface (CNI).
    - Para mais de 512 nós → usar custom create com CIDR maior.
 
 
-# 10. Understanding network connectivity for pods running on worker nodes-II
+# 10. Entendendo a Conectividade de Rede para Pods em Nós de Trabalho – Parte II
 
 ### OCI VCN-native Pod Networking CNI Plugin
 
