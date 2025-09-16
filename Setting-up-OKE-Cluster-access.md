@@ -65,6 +65,108 @@ export OCI_CLI_PROFILE=<mfa-profile>
 # 2. Accessing a Cluster Using cloud shell and local terminal
 
 Para gerenciar um cluster Kubernetes no OCI (OKE), usamos o kubectl, que precisa estar configurado para se conectar ao cluster correto por meio do kubeconfig file. Existem duas formas principais de acesso: Cloud Shell e Local Shell.
+
+### ☁️ 1. Cloud Shell Access
+
+- Se o endpoint da API do Kubernetes do cluster possuir IP público, é possível acessar via Cloud Shell.
+- No OKE Console, clique em Access Cluster.
+
+    - Será exibida uma janela com o comando exato para configurar o kubeconfig file.
+    - Se já existir um arquivo kubeconfig no local padrão, as informações do novo cluster serão adicionadas como um novo contexto.
+
+- Caso você queira salvar o kubeconfig em outro local ou com outro nome, é necessário configurar a variável de ambiente KUBECONFIG apontando para esse arquivo.
+- Para validar o acesso:
+
+```bash
+
+kubectl get nodes
+
+```
+→ Deve listar os nós do cluster.
+
+### 💻 2. Local Terminal Access
+
+- Se o endpoint da API do Kubernetes não possuir IP público, ainda é possível acessar localmente, desde que sua rede esteja peered com o VCN do cluster.
+- Passos principais:
+
+   - Gerar um par de chaves API Signing Key e registrar a chave pública no OCI Console do usuário.
+   - Instalar e configurar a OCI CLI, que será usada para interagir com o cluster.
+   - Garantir que o kubectl esteja instalado na sua máquina e que sua versão seja compatível com a versão do Kubernetes no control plane.
+   - Configurar o kubeconfig file usando a OCI CLI, salvando-o no diretório padrão (~/.kube/config) ou especificando outro caminho via variável KUBECONFIG.
+
+- Para validar o acesso:
+
+```bash
+
+kubectl version
+kubectl get nodes
+
+```
+   - kubectl version → mostra a versão local do kubectl e a versão do Kubernetes no control plane.
+   - kubectl get nodes → retorna os nós do cluster.
+
+### ✅ Resumo:
+
+- Cloud Shell → acesso simplificado quando o cluster tem IP público.
+- Local Terminal → requer configuração adicional (API keys + OCI CLI + kubeconfig), mas permite acesso mesmo sem IP público, desde que a rede esteja conectada ao VCN do cluster.
+
 # 3. Connecting to Managed Nodes Using SSH
+
+Durante o ciclo de vida de um cluster Kubernetes, pode ser necessário acessar os worker nodes para tarefas como manutenção, inspeção de configuração, coleta de logs ou troubleshooting. Esse acesso deve ser habilitado quando necessário e desabilitado após o uso, garantindo segurança.
+
+O acesso via SSH pode ser feito tanto pelo Cloud Shell quanto pelo terminal local, mas traz riscos adicionais, pois expõe os nós de trabalho a conexões externas.
+
+### 🔑 Pré-requisitos
+
+- Se uma chave pública SSH foi informada durante a criação do managed node pool, ela já está instalada em todos os worker nodes desse pool.
+- Apenas worker nodes podem ser acessados via SSH (virtual nodes não permitem SSH).
+
+### 🌐 1. Worker Nodes em Public Subnet
+
+- Antes de conectar, é necessário criar uma ingress rule no Network Security Group (NSG) ou na Security
+   - List da subnet:
+      - Permitir SSH (porta 22).
+      - Escopo da regra: 0.0.0.0/0 (permitindo acesso de qualquer origem).
+- Obtenção do IP público do worker node:
+   - Via comando:
+   ```bash
+     kubectl get nodes -o wide
+   ```
+   - Ou pelo OKE Console → Node Pool → Nodes.
+- Conexão via SSH a partir de um sistema Unix/Linux:
+```bash
+ssh opc@<node_IP_address>
+```
+- Se a chave privada não estiver em ~/.ssh/id_rsa, usar a opção -i:
+```bash
+ssh -i /caminho/para/minha_chave opc@<node_IP_address>
+```
+- Alternativamente, a chave privada pode ser configurada no arquivo de configuração do SSH (~/.ssh/config ou /etc/ssh/ssh_config):
+```bash
+Host mynode
+    HostName <node_IP_address>
+    User opc
+    IdentityFile /caminho/para/minha_chave
+```
+- Permissões corretas da chave privada:
+```bash
+chmod 600 /caminho/para/minha_chave
+```
+
+### 🔒 2. Worker Nodes em Private Subnet
+
+- Esses nós possuem apenas IP privado, acessíveis apenas dentro do VCN.
+- Formas de acesso:
+   - Cloud Shell private access, conectando-se sem expor os nós à internet.
+   - OCI Bastion Service (recomendado pela Oracle), que cria uma camada segura para conexões externas.
+
+### ✅ Resumo
+
+- Public Subnet → acesso via SSH direto com IP público (mediante regra de segurança).
+- Private Subnet → acesso restrito; recomendado o uso do OCI Bastion Service ou Cloud Shell Private Access.
+
+Sempre proteger a chave privada e aplicar as permissões corretas.
+
+
 # 4. Setting Up a Bastion for Cluster Access-I
 # 5. Setting Up a Bastion for Cluster Access-II
