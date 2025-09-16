@@ -63,6 +63,8 @@ export OCI_CLI_PROFILE=<mfa-profile>
 ```
 
 # 2. Accessing a Cluster Using cloud shell and local terminal
+
+Para gerenciar um cluster Kubernetes no OCI (OKE), usamos o kubectl, que precisa estar configurado para se conectar ao cluster correto por meio do kubeconfig file. Existem duas formas principais de acesso: Cloud Shell e Local Shell.
 # 3. Connecting to Managed Nodes Using SSH
 # 4. Setting Up a Bastion for Cluster Access-I
 # 5. Setting Up a Bastion for Cluster Access-II
