@@ -66,11 +66,20 @@ A arquitetura do Kubernetes é composta por dois planos principais que trabalham
 
 #### 🔹 Data Plane (Worker Nodes)
 
-Contém os nós de trabalho, que podem ser máquinas físicas ou virtuais. Cada worker node:
+O Data Plane é a parte do cluster responsável por executar as aplicações.
+Os worker nodes são máquinas virtuais (VMs) ou físicas, gerenciadas em node pools no OKE.
 
-- Executa pods, que são unidades básicas de execução
-- Dentro dos pods, rodam os containers
-- Os containers utilizam imagens armazenadas em registries, como o Oracle Container Registry (OCIR) no caso da OCI
+Cada worker node:
+
+- Executa Pods → unidades básicas de execução no Kubernetes.
+- Dentro dos Pods rodam os containers.
+- Os containers são criados a partir de imagens armazenadas em registries (ex.: Oracle Container Registry – OCIR, Docker Hub, GitHub Container Registry).
+
+Além disso, cada node contém componentes essenciais:
+
+- Kubelet → garante que os pods definidos no manifesto estejam rodando.
+- Kube-proxy → cuida da rede e do balanceamento de tráfego entre pods e services.
+- Container Runtime (ex.: Docker, containerd) → executa os containers.
 
 ### 🧭 Implantação
 
@@ -81,7 +90,7 @@ Responsável por gerenciar e orquestrar o cluster, garantindo que o estado atual
 
 # 4 Kubernetes Components
 
-### 🔑 Principais Componentes
+### Aplicação no cluster (objetos lógicos)
 
 #### 1. Node
 - Menor unidade de hardware no Kubernetes.
