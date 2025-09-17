@@ -163,5 +163,33 @@ Ingestão e consumo de streams de alta taxa de dados em tempo real.
 Comunicação centralizada, segura e observável entre microserviços.
 
 # Gerenciando Ingress Controllers
+
+O Ingress Controller no Kubernetes é o componente responsável por aplicar as regras definidas em recursos do tipo Ingress, atuando como balanceador de carga e roteador de tráfego HTTP/HTTPS para os serviços internos do cluster.
+
+### 🧭 O que é um Ingress Resource?
+
+- Um Ingress Resource é um manifesto Kubernetes que define regras de roteamento para tráfego externo.
+- Permite consolidar múltiplas rotas em um único ponto de entrada, evitando a criação de vários serviços do tipo LoadBalancer.
+- Ideal para gerenciar o acesso público ou privado a múltiplos serviços de forma centralizada.
+
+### ⚙️ Tipos de Ingress Controllers no OKE
+- 🔸 OCI Native Ingress Controller
+   - Cria automaticamente um OCI Flexible Load Balancer.
+   - Integra-se nativamente ao cluster OKE.
+   - Aplica atualizações de regras de roteamento em tempo real.
+   - Executa como um único pod em um nó de trabalho aleatório, garantindo distribuição equilibrada de carga.
+
+- 🔸 NGINX Ingress Controller
+   - Solução de terceiros amplamente utilizada.
+   - Especializado em balanceamento e roteamento de tráfego.
+   - Pode consumir mais recursos computacionais, especialmente com tráfego HTTPS intenso.
+   - Requer configuração manual e atenção à escalabilidade.
+
+### ✅ Benefícios da Consolidação via Ingress
+
+- Reduz o número de serviços expostos externamente.
+- Centraliza o controle de acesso e roteamento.
+- Facilita a manutenção e escalabilidade de aplicações distribuídas.
+
 # Executando aplicações em nós baseados em ARM
 # Executando aplicações em nós com GPU
