@@ -9,7 +9,7 @@
 ##  [7. Trabalhando com Nós Autogerenciados](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/Trabalhando-com-N%C3%B3s-Autogerenciados)
 ##  [8. Gerenciando implantações no Kubernetes](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/Gerenciando-implanta%C3%A7%C3%B5es-no-Kubernetes)
 ##  [9. Configurando Armazenamento para Clusters Kubernetes no OKE](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/Configurando-Armazenamento-para-Clusters-Kubernetes-no-OKE)
-## 10. Administrando e Gerenciando Clusters OKE
+## [10. Administrando e Gerenciando Clusters OKE](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/Administrando-e-Gerenciando-Clusters-OKE)
 ## 11. Segurança no Container Engine for Kubernetes
 ## 12. Projeto OCI DevOps: Conceitos Básicos
 ## 13. Projeto OCI DevOps: Integração Contínua e Entrega Contínua (CI/CD)
