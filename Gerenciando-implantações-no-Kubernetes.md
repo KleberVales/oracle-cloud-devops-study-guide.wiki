@@ -54,7 +54,114 @@ imagePullSecrets:
 Assim, o Kubernetes saberá qual segredo usar para autenticar no OCIR e puxar a imagem corretamente.
 
 # Rótulos suportados para diferentes casos de uso - I
+
+Este tópico aborda os principais rótulos que o Container Engine for Kubernetes (OKE) usa para controlar a topologia e a distribuição de pods em ambientes Oracle Cloud Infrastructure.
+
+### Conceitos de Região, Availability Domain e Fault Domain
+
+- Região\
+É a localização geográfica onde a OCI hospeda data centers. Regiões são independentes e podem ter até três Availability Domains (ADs).
+
+- Availability Domain (AD)\
+É um data center dentro de uma região, conectado a outros ADs por rede de baixa latência e alta largura de banda. Cada AD tem infraestrutura isolada (energia, refrigeração).
+
+- Fault Domain (FD)\
+É um agrupamento de hardware dentro de um AD. Cada AD pode ter até três FDs, garantindo proteção adicional contra falhas de hardware.
+
+### Principais Rótulos
+
+1. topology.kubernetes.io/zone
+
+- Adicionado automaticamente a cada worker node pelo OKE.
+- Controla o agendamento de pods em nós de diferentes Availability Domains.
+- Deve usar a versão abreviada do AD no valor, por exemplo:
+   - PHX-AD-1, PHX-AD-2 (Phoenix)
+   - UK-LONDON-1-AD-1, UK-LONDON-1-AD-2 (Londres)
+
+2. oci.oraclecloud.com/fault-domain
+
+- Atribuído automaticamente a nós (managed e virtual) com base no Fault Domain.
+- Permite distribuir pods entre FDs para maior resiliência.
+- Essencial em regiões com único AD para garantir alta disponibilidade.
+
+3. node.kubernetes.io/exclude-from-external-load-balancers
+
+- Quando presente em um node, faz com que os Services do tipo LoadBalancer não incluam esse node no backend.
+- Útil para isolar nós de manutenção ou testes sem removê-los do cluster.
+
+### Exemplo Prático de Agendamento por Zona e Fault Domain
+
+Neste exemplo, um Deployment de NGINX só será agendado em nós que estejam na Availability Domain PHX-AD-1 e no Fault Domain FAULT-DOMAIN-3. Caso não existam nós nessas combinações, o pod ficará em status Pending.
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-az-fd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-az-fd
+  template:
+    metadata:
+      labels:
+        app: nginx-az-fd
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: topology.kubernetes.io/zone
+                operator: In
+                values:
+                - PHX-AD-1
+              - key: oci.oraclecloud.com/fault-domain
+                operator: In
+                values:
+                - FAULT-DOMAIN-3
+            topologyKey: kubernetes.io/hostname
+      containers:
+      - name: nginx
+        image: nginx
+```
+
 # Operador de Serviços OCI para Kubernetes
+
+O OCI Service Operator para Kubernetes é um add-on open-source que permite criar, configurar e gerenciar recursos da Oracle Cloud Infrastructure diretamente de dentro do seu cluster Kubernetes, usando apenas comandos kubectl.
+
+### O que é e por que usar
+
+Este operador integra nativamente seu cluster com a OCI, eliminando a necessidade de alternar entre o Console, CLI ou outras ferramentas. Você define recursos OCI como parte do manifesto Kubernetes e o operador cuida do ciclo de vida desses objetos automaticamente.
+
+### Arquitetura e componentes
+
+- Operator Framework\
+Fornece a base para desenvolver e executar operadores Kubernetes de forma escalável.
+
+- Operator SDK\
+Biblioteca que usa o controller-runtime para abstrair a lógica de controle e facilitar a criação de novos operadores.
+
+- Operator Lifecycle Manager (OLM)\
+Gerencia a instalação, atualização e remoção de operadores em modo declarativo.
+
+O OCI Service Operator é distribuído como um bundle OLM, que inclui todos os CRDs, regras RBAC, ConfigMaps e deployments necessários para rodar no seu cluster.
+
+### Serviços OCI suportados
+
+- Autonomous Database\
+Provisionamento de bancos transacionais, analíticos e data warehouse com patching e tuning automáticos.
+
+- MySQL HeatWave\
+Banco de dados MySQL open-source gerenciado, otimizado para cargas cloud-native.
+
+- OCI Streaming\
+Ingestão e consumo de streams de alta taxa de dados em tempo real.
+
+- Service Mesh\
+Comunicação centralizada, segura e observável entre microserviços.
+
 # Gerenciando Ingress Controllers
 # Executando aplicações em nós baseados em ARM
 # Executando aplicações em nós com GPU
