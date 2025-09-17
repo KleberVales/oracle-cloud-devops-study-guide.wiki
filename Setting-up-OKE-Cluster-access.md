@@ -1,4 +1,4 @@
-# 1. Accessing a Cluster Using Kuberctl
+# 1. Acessando um cluster usando Kubectl
 
 O kubectl é a principal ferramenta de linha de comando para gerenciar clusters Kubernetes criados com o OCI Container Engine for Kubernetes (OKE).
 
@@ -62,7 +62,7 @@ export OCI_CLI_PROFILE=<mfa-profile>
 
 ```
 
-# 2. Accessing a Cluster Using cloud shell and local terminal
+# 2. Acessando um cluster usando o Cloud Shell e o terminal local
 
 Para gerenciar um cluster Kubernetes no OCI (OKE), usamos o kubectl, que precisa estar configurado para se conectar ao cluster correto por meio do kubeconfig file. Existem duas formas principais de acesso: Cloud Shell e Local Shell.
 
@@ -110,7 +110,7 @@ kubectl get nodes
 - Cloud Shell → acesso simplificado quando o cluster tem IP público.
 - Local Terminal → requer configuração adicional (API keys + OCI CLI + kubeconfig), mas permite acesso mesmo sem IP público, desde que a rede esteja conectada ao VCN do cluster.
 
-# 3. Connecting to Managed Nodes Using SSH
+# 3. Conectando-se a nós gerenciados usando SSH
 
 Durante o ciclo de vida de um cluster Kubernetes, pode ser necessário acessar os worker nodes para tarefas como manutenção, inspeção de configuração, coleta de logs ou troubleshooting. Esse acesso deve ser habilitado quando necessário e desabilitado após o uso, garantindo segurança.
 
@@ -168,7 +168,7 @@ chmod 600 /caminho/para/minha_chave
 Sempre proteger a chave privada e aplicar as permissões corretas.
 
 
-# 4. Setting Up a Bastion for Cluster Access-I
+# 4. Configurando um Bastion para Acesso ao Cluster – Parte I
 
 ### 📌 Por que usar Bastion?
 
@@ -272,7 +272,7 @@ and target.port = 6443
 - Usuários criam sessões seguras via bastion para operar no cluster com kubectl.
 
 
-# 5. Setting Up a Bastion for Cluster Access-II
+# 5. Configurando um Bastion para Acesso ao Cluster – Parte II
 
 ### 📌 Contexto
 
