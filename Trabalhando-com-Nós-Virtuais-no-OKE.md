@@ -135,3 +135,66 @@ Para configurar um cluster com nós virtuais no OKE, você precisa:
 
 # Gerenciamento de Nós Virtuais e Pools e Alocação de Recursos
 
+Este tópico aborda as tarefas essenciais para criar, gerenciar e ajustar pools de nós virtuais no Oracle Kubernetes Engine (OKE), além de explicar como funciona a alocação de recursos (CPU, memória e armazenamento) para pods executados nesses nós.
+
+### 🧩 Gerenciamento de Virtual Node Pools
+
+- 🔹 Criação e Listagem
+   - Os Virtual Node Pools são criados exclusivamente em clusters aprimorados (enhanced clusters).
+   - Podem ser criados via Console, CLI ou API.
+   - Na listagem de pools, são identificados como “virtual” na coluna Node Type.
+   - Para visualizar detalhes, acesse a página de clusters, clique no nome do cluster e navegue até a seção de recursos → Node Pools → Virtual Nodes.
+
+- 🔹 Atualização
+
+Você pode:
+
+- Alterar o nome do pool para melhor organização
+- Ajustar dinamicamente o número de nós virtuais conforme a carga de trabalho
+- Configurar distribuição por domínios de disponibilidade (AD) e domínios de falha (Fault Domains)
+- Personalizar:
+   - Subnet de comunicação dos nós
+   - Subnet de pods
+   - Network Security Groups (NSGs)
+   - Labels e Taints para controle de agendamento
+
+- 🔹 Exclusão
+   - A exclusão de um node pool é permanente e irreversível.
+   - Recomenda-se aplicar os comandos cordon (impede novos pods) e drain (realoca pods existentes) antes da exclusão para evitar interrupções.
+
+### 🧠 Gerenciamento de Nós Virtuais
+
+   - Os nós virtuais são criados automaticamente ao configurar um Virtual Node Pool.
+   - Podem ser listados e gerenciados via Console, CLI ou API.
+   - Para obter detalhes de um nó específico, vá até o cluster → Node Pools → Virtual Nodes → selecione o nó desejado.
+
+### 📊 Alocação de Recursos para Pods
+
+- 🔹 CPU e Memória
+   - A alocação é feita por pod, não por nó.
+   - Regras de alocação:
+      - Se apenas limit for definido → OKE usa o valor de limit
+      - Se apenas request for definido → OKE usa o valor de request
+      - Se ambos forem definidos → OKE usa o valor de limit
+      - Se nenhum for definido → OKE usa 0.125 OCPU e 0.5 GB por container
+
+Recomenda-se definir request = limit para garantir previsibilidade e eficiência.
+
+- 🔹 Capacidade Máxima
+   - Depende do shape do Virtual Node Pool.
+   - Exemplo: Standard.E3.Flex e Standard.E4.Flex → até 64 cores / 128 vCPUs
+
+### 🌐 Rede e Armazenamento
+
+- 🔸 Banda de Rede
+   - Proporcional ao número de OCPUs: 1 Gbps por OCPU
+   - Limites:
+      - Mínimo: 1 Gbps
+      - Máximo: 40 Gbps
+
+- 🔸 Armazenamento
+   - Cada pod recebe 15 GB para o sistema de arquivos raiz dos containers
+   - Parte é usada por imagens de container
+   - O restante pode ser usado como armazenamento temporário da aplicação
+
+
