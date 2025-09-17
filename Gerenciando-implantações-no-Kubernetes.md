@@ -192,4 +192,109 @@ O Ingress Controller no Kubernetes é o componente responsável por aplicar as r
 - Facilita a manutenção e escalabilidade de aplicações distribuídas.
 
 # Executando aplicações em nós baseados em ARM
+
+Os nós baseados em ARM no Oracle Kubernetes Engine (OKE) oferecem uma alternativa de infraestrutura com melhor relação custo-desempenho, isolamento de segurança aprimorado e performance consistente, graças ao modelo de núcleo single-threaded dos processadores ARM.
+
+### 🧠 Benefícios dos Nós ARM
+
+- Preço/desempenho superior em comparação com shapes tradicionais
+- Isolamento de segurança por núcleo, ideal para workloads sensíveis
+- Performance previsível para aplicações em produção
+
+### 🧱 Tipos de Shapes ARM
+
+Você pode escolher entre:
+
+   - Bare Metal ARM (Ampere A1): alta performance e controle total
+   - VM Flex ARM: flexibilidade de alocação de OCPUs e memória
+
+Ambos são alimentados pelo processador Ampere Altra, otimizado para cargas cloud-native.
+
+### 🧩 Como configurar nós ARM no OKE
+
+- Os shapes ARM devem ser especificados durante a criação do cluster ou do node pool
+- Pode ser feito via Console, CLI ou API
+- Clusters devem estar na versão Kubernetes 1.19.7 ou superior
+- Após criado, não é possível alterar o shape ARM para outro tipo, nem vice-versa
+- A imagem usada no node pool deve ser compatível com ARM
+
+### 📦 Executando Pods em Nós ARM
+
+Em clusters heterogêneos (com nós ARM e x86), use o campo nodeSelector no manifesto do pod para garantir que ele seja agendado apenas em nós ARM:
+
+```yaml
+spec:
+  nodeSelector:
+    kubernetes.io/arch: arm64
+```
+
+O nodeSelector compara os rótulos dos nós com os valores definidos no pod, garantindo agendamento preciso.
+
+### 🌐 Imagens Multi-Arquitetura
+
+Para executar aplicações em múltiplas arquiteturas (ARM e x86), use imagens multi-arch (manifest list), armazenadas em registries compatíveis com OCI:
+
+- Criadas a partir de uma única árvore de código
+- Contêm variantes para ARM e x86 sob o mesmo tag
+- Ferramentas suportadas: Docker buildx, Podman, Builder
+
+Exemplo de imagens:
+
+- golang:alpine
+- alpine:latest
+
+### ✅ Considerações Finais
+
+- Escolha shapes ARM com base nas necessidades da aplicação
+- Use nodeSelector para agendamento exclusivo em nós ARM
+- Utilize imagens multi-arch para compatibilidade entre arquiteturas
+- Planeje bem a configuração inicial, pois os shapes não podem ser alterados após criação
+- Com essas práticas, você garante uma infraestrutura eficiente, segura e otimizada para aplicações modernas em ambientes Kubernetes.
+
 # Executando aplicações em nós com GPU
+
+Os nós com GPU aproveitam a capacidade de processamento paralelo das placas NVIDIA para workloads intensivos em dados, como machine learning e processamento de imagens. No OKE, esses nós são disponibilizados com shapes especiais e imagens Oracle Linux já pré-carregadas com as bibliotecas CUDA, garantindo integração imediata com sua aplicação.
+
+### 🧩 Shapes e Imagens para GPU
+
+- Shapes de VM com GPU
+   - VM.GPU2.1, VM.GPU3.1, VM.GPU3.2, VM.GPU3.4
+   - VM.GPU.A10.1, VM.GPU.A10.2
+
+- Shapes Bare Metal com GPU
+   - BM.GPU2.2, BM.GPU3.8, BM.GPU4.8
+   - BM.GPU.A100-V2.8, BM.GPU.A10.4
+
+- Imagens
+   - Selecione sempre a imagem com “GPU” no nome
+   - Incluem CUDA (Compute Unified Device Architecture) para uso das GPUs
+
+A disponibilidade de shapes varia por domínio de disponibilidade, limites de serviço e cotas do compartimento.
+
+### ⚙️ Configuração de Nós GPU no OKE
+
+- Requer Kubernetes 1.19.7 ou superior.
+- Defina o shape GPU e a imagem Oracle Linux GPU ao criar o node pool (Console, CLI ou API).
+- Após provisionar, não é possível alterar entre shapes GPU e não-GPU.
+- Assegure-se de que sua VCN permite comunicação com a API do Kubernetes.
+- GPU só é suportado em Managed Node Pools; Virtual Node Pools não oferecem essa funcionalidade.
+
+### 📦 Agendando Pods em Nós GPU
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cuda-pod
+spec:
+  containers:
+  - name: cuda-app
+    image: nvcr.io/nvidia/cuda:11.0-runtime
+    resources:
+      limits:
+        nvidia.com/gpu: 1
+```
+
+- O Kubernetes só agendará este pod em nós que possuam ao menos 1 GPU disponível.
+- Ajuste o valor conforme o número de GPUs necessárias pela aplicação.
+ 
