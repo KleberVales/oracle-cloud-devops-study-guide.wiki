@@ -35,7 +35,7 @@ Ao criar um cluster no Oracle Container Engine for Kubernetes (OKE), você deve 
   - Escalabilidade para número maior de worker nodes.
   - SLA financeiro para o Kubernetes API Server.
 
-- Enhanced Cluster
+### Enhanced Cluster
 
   - Suporta todas as funcionalidades dos Basic Clusters e ainda adiciona recursos avançados:
      - Virtual Nodes: simplificam o gerenciamento da infraestrutura, eliminando a necessidade de gerenciar manualmente worker nodes.
@@ -45,7 +45,7 @@ Ao criar um cluster no Oracle Container Engine for Kubernetes (OKE), você deve 
      - Monitoramento de segurança: OCI Audit registra todas as chamadas de API feitas pelos workloads Kubernetes.
      - SLA financeiro: garante disponibilidade e uptime do Kubernetes API Server, com compensação em caso de falhas.
 
-- Pontos importantes na criação de clusters
+### Pontos importantes na criação de clusters
   - Via Console: por padrão, um novo cluster é criado como Enhanced, a menos que seja explicitamente configurado como Basic.
   - Via CLI ou API: por padrão, novos clusters são Basic, a menos que você especifique Enhanced.
   - É possível atualizar um Basic Cluster para Enhanced, mas não é possível fazer downgrade de Enhanced para Basic.
