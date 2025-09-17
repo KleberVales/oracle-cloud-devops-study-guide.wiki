@@ -1,6 +1,6 @@
-# Setting Up Storage for Kubernetes Clusters 
-# Provisioning PVCs on the Block Volume Service
-# Expanding a Block Volume
-# Specifying Block Volume Performance
-# Specifying File System Types for Block Volumes
-# Provisioning PVCs on the File Storage Service
+# Configurando Armazenamento para Clusters Kubernetes 
+# Provisionamento de PVCs no Serviço de Volume em Bloco
+# Expandindo um Volume em Bloco
+# Especificando o Desempenho do Volume em Bloco
+# Especificando Tipos de Sistema de Arquivos para Volumes em Bloco
+# Provisionamento de PVCs no Serviço de Armazenamento de Arquivos
