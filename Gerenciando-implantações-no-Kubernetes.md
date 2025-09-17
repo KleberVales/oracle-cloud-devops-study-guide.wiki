@@ -1,6 +1,6 @@
-# Pulling Images from Registry during Deployment
-# Supported Labels for Defferent Usecases - I
-# OCI Service Operator for kubernetes
-# Managing Ingress Controllers
-# Running Applications on Arm-based Nodes
-# Running Appplications on GPU Nodes
+# Fazendo pull de imagens do registry durante a implantação
+# Rótulos suportados para diferentes casos de uso - I
+# Operador de Serviços OCI para Kubernetes
+# Gerenciando Ingress Controllers
+# Executando aplicações em nós baseados em ARM
+# Executando aplicações em nós com GPU
