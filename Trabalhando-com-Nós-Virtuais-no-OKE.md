@@ -77,4 +77,61 @@ Escalabilidade | Manual + autoscaling opcional | Automática (até 500 pods/virt
 Custo | Instâncias de compute provisionadas | Recursos consumidos por pod
 
 # Pré-requisitos para configurar cluster com Nós Virtuais
+
+A criação de clusters com Nós Virtuais no Oracle Kubernetes Engine exige atenção a três áreas principais: políticas IAM, configuração de node pool e estrutura de rede. A seguir, os requisitos detalhados:
+
+### 🔐 1. Políticas IAM obrigatórias
+
+✅ Para todos os usuários (administradores e não administradores)
+
+É necessário criar uma política no compartimento raiz que autorize o serviço Container Engine for Kubernetes a criar instâncias de container com VNICs conectadas a subnets da VCN.
+
+- Essa política é obrigatória para que os nós virtuais possam ser provisionados corretamente.
+
+### 👤 Para usuários não administradores
+
+Além da política global, usuários não administradores precisam de permissões específicas para:
+
+- Gerenciar pools de nós virtuais
+- Ler recursos da família de rede virtual
+- Gerenciar VNICs no compartimento
+
+### ⚙️ 2. Configuração do Virtual Node Pool
+
+Ao criar um cluster com nós virtuais, você deve configurar um Virtual Node Pool com os seguintes parâmetros:
+
+- Quantidade de nós virtuais: define quantos nós serão criados
+- Domínios de disponibilidade: distribua os nós para garantir alta disponibilidade
+- Subnets regionais: recomendadas para melhor desempenho
+- Pod Shape: define o tipo de processador e recursos para os pods
+- Especificação de recursos: CPU e memória devem ser declarados no manifesto do pod
+
+A precisão na definição de recursos garante desempenho ideal para suas aplicações.
+
+### 🌐 3. Configuração de Rede
+
+- 🔸 Comunicação entre Pods
+   - Utiliza VCN-native pod networking
+   - Requer uma subnet privada regional para hospedar os pods
+   - Oracle recomenda que a subnet de pods e a subnet dos nós virtuais sejam a mesma
+
+- 🔸 Segurança de rede
+   - Use Network Security Groups (NSGs) para controlar acesso à subnet de pods
+   - É possível associar até 5 NSGs por pool
+   - NSGs são recomendados em vez de Security Lists
+
+- 🔸 Comunicação dos Nós Virtuais
+   - Configure uma subnet privada regional ou específica por AD
+   - Essa subnet deve ser diferente da subnet do Load Balancer
+   - Idealmente, deve ser a mesma subnet usada pelos pods
+
+### ✅ Conclusão
+
+Para configurar um cluster com nós virtuais no OKE, você precisa:
+
+- Definir políticas IAM adequadas
+- Criar e configurar um Virtual Node Pool com parâmetros precisos
+- Planejar a rede com subnets privadas e NSGs bem definidos
+
 # Gerenciamento de Nós Virtuais e Pools e Alocação de Recursos
+
