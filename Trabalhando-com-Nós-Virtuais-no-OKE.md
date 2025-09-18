@@ -67,14 +67,19 @@ Ao criar um node pool no Oracle Container Engine for Kubernetes (OKE), é possí
 
 ### ✅ Resumo
 
-Aspecto | Managed Nodes | Virtual Nodes
--- | -- | --
-Gestão | Usuário administra nós, upgrades e capacidade | OCI gerencia upgrades, patches e capacidade
-Alocação | Definida por node pool | Definida por pod (requests/limits)
-Load Balancing | Entre nodes | Entre pods
-Pod Networking | Suporta Flannel + VCN-Native | Apenas VCN-Native (1 VNIC)
-Escalabilidade | Manual + autoscaling opcional | Automática (até 500 pods/virtual node)
-Custo | Instâncias de compute provisionadas | Recursos consumidos por pod
+Management Approach → Como o cluster gerencia os nós virtuais.
+Nos Virtual Nodes, o provedor (ex.: OCI Virtual Node Pool) gerencia a infraestrutura, você não precisa cuidar de VMs individuais.
+
+Resource Allocation → Como CPU/memória são provisionados.
+Em Virtual Nodes, os recursos são alocados sob demanda para os pods, sem você ter que "pré-reservar" capacidade como faria em um nó físico/VM.
+
+Load Balancing → Como distribuir cargas entre pods que rodam em nós virtuais.
+O Kubernetes continua usando Services e Ingress, mas o backend pode ser nós virtuais com escalabilidade elástica.
+
+Pod Networking → Como os pods em Virtual Nodes se conectam entre si e com serviços externos.
+Normalmente usam CNI plugin (Container Networking Interface) integrado com a nuvem, para que cada pod receba IP da VCN/Subnet.
+
+Scaling → Virtual Nodes permitem autoescalonamento elástico, porque não há limite fixo de VMs; os pods podem ser agendados sob demanda sem esperar provisionamento de nó físico.
 
 # Pré-requisitos para configurar cluster com Nós Virtuais
 
