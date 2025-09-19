@@ -65,11 +65,204 @@ Agora seu kubeconfig inclui um usuário baseado em Service Account, com token de
 
 # Access Control in Container Engine for Kubernetes
 
+### 📌 Visão Geral
+
+O controle de acesso em clusters criados com o Container Engine for Kubernetes (OKE) combina dois mecanismos principais:
+
+- OCI IAM (Identity and Access Management), que define permissões em nível de grupo e políticas.
+- Kubernetes RBAC (Role-Based Access Control), que fornece controle refinado dentro do próprio cluster.
+
+Esses dois sistemas trabalham em conjunto para garantir segurança e granularidade no acesso.
+
+### 🏢 IAM (Identity and Access Management)
+
+- Baseado em grupos: permissões são atribuídas a grupos de usuários (incluindo dynamic groups).
+- Políticas: determinam quais operações podem ser realizadas, como:
+   - Criar ou excluir clusters
+   - Adicionar, remover ou modificar node pools
+   - Criar, visualizar ou excluir objetos Kubernetes
+
+IAM fornece o controle amplo sobre quem pode interagir com os recursos do OKE.
+
+### ⚙️ Kubernetes RBAC
+
+O RBAC do Kubernetes adiciona controle fino dentro do cluster:
+
+- Roles: definem permissões para recursos dentro de um namespace específico.
+- ClusterRoles: definem permissões globais, válidas em todos os namespaces e também para recursos não-namespaced (ex.: endpoints de API).
+
+Associações:
+
+- RoleBinding: vincula uma Role ou ClusterRole a um usuário, grupo ou ServiceAccount em um namespace específico.
+- ClusterRoleBinding: vincula uma ClusterRole a usuários, grupos ou ServiceAccounts em todo o cluster.
+
+### 🔄 Como IAM e RBAC Trabalham Juntos
+
+1. Quando um usuário tenta executar uma operação:
+
+- O IAM verifica se o grupo ou dynamic group do usuário possui permissões adequadas.
+- Se aprovado, a operação prossegue.
+
+2. Caso a operação também exija permissões adicionais dentro do cluster, o RBAC valida se o usuário possui a Role ou ClusterRole correspondente.
+
+Exceção: operações de criação de Role e ClusterRole não passam pela checagem inicial do IAM.
+
+### 🛡️ Boas Práticas
+
+- Custom RBAC: é comum criar regras personalizadas para atender necessidades específicas.
+- Para criar novas Roles ou ClusterRoles, o usuário deve já possuir permissões iguais ou superiores.
+- Por padrão, usuários não têm RBAC atribuído, mas existem papéis pré-definidos como cluster-admin ou super-user.
+
+### ✅ Conclusão
+
+- IAM → fornece controle amplo e baseado em políticas de grupo.
+- RBAC → adiciona granularidade e controle detalhado dentro do cluster.
+- Juntos, garantem segurança, flexibilidade e governança no acesso ao Kubernetes no OKE.
+
 # Managing Secrets for Kubernetes Cluester
+
+### 📌 Visão Geral
+
+Gerenciar segredos em clusters Kubernetes é essencial para proteger informações sensíveis, como credenciais, chaves e certificados. No OCI Container Engine for Kubernetes (OKE), existem duas abordagens principais para armazenar e gerenciar segredos de aplicações:
+
+1. Armazenar segredos em um repositório externo, acessado via Kubernetes Secrets Store CSI Driver.
+2. Armazenar segredos como objetos Kubernetes, diretamente no etcd.
+
+### 🔐 Método 1: External Secrets Store com Secrets Store CSI Driver
+
+- O Secrets Store CSI Driver (secrets-store.csi.k8s.io) permite que pods montem múltiplos segredos, chaves e certificados como volumes.
+- Integração transparente entre Kubernetes e repositórios externos de segredos.
+- OCI Vault é um exemplo de repositório externo suportado.
+- A Oracle fornece o Oracle Secrets Store CSI driver provider, que habilita o acesso direto a segredos armazenados no Vault.
+- Benefícios:
+   - Centralização e padronização da gestão de segredos.
+   - Facilidade de rotação e atualização sem alterar os manifests das aplicações.
+
+### 📂 Método 2: Kubernetes Secrets em etcd
+
+- Segredos podem ser armazenados como objetos Kubernetes do tipo Secret.
+- Esses objetos são persistidos no etcd, o banco de dados distribuído que mantém o estado do cluster.
+- No OKE:
+   - O etcd lê e grava dados em volumes de bloco do OCI Block Volume Service.
+   - Todos os dados são criptografados em repouso por padrão.
+   - A Oracle gerencia automaticamente a chave mestra de criptografia.
+   - Usuários podem, opcionalmente, gerenciar suas próprias chaves.
+
+### ✅ Conclusão
+
+- O gerenciamento de segredos é um pilar da segurança em Kubernetes.
+- Duas opções robustas estão disponíveis no OKE:
+   - External Secrets Store com CSI Driver → ideal para integração com cofres corporativos como o OCI Vault.
+   - Kubernetes Secrets em etcd → simples e nativo, com criptografia automática em repouso.
+- Ambas as abordagens garantem proteção, integridade e flexibilidade no uso de informações sensíveis em aplicações.
+
 
 # OKE: Image Security
 
+### 📌 Visão Geral
+
+No cenário dinâmico de aplicações conteinerizadas, a segurança das imagens de contêiner é fundamental para proteger workloads em produção. No Oracle Container Engine for Kubernetes (OKE), três características principais garantem a postura de segurança:
+
+1. Gerenciamento de vulnerabilidades (Security First)
+2. Integridade inalterada (Unaltered Integrity)
+3. Fontes confiáveis (Trusted Sources)
+
+### 🔍 1. Security First – Gerenciamento de Vulnerabilidades
+
+- Imagens de contêiner frequentemente incluem pacotes de sistema operacional com vulnerabilidades conhecidas.
+- O Oracle Cloud Infrastructure Registry (OCIR) pode ser configurado para escanear imagens em busca de vulnerabilidades publicadas no banco CVE (Common Vulnerabilities and Exposures).
+- O processo utiliza o OCI Vulnerability Scanning Service e a Vulnerability Scanning REST API.
+- Funcionalidades:
+   - Reescaneamento automático quando novas vulnerabilidades são adicionadas ao CVE.
+   - Histórico de 13 meses de relatórios, com visão geral de vulnerabilidades, níveis de risco e links diretos para o CVE.
+   - Possibilidade de desativar o scanner em repositórios específicos.
+
+### 🔑 2. Unaltered Integrity – Garantia de Integridade
+
+- Em ambientes de produção, é essencial garantir que a imagem não foi modificada desde sua publicação.
+- O OCI Container Registry permite assinar imagens usando uma chave mestra de criptografia armazenada no OCI Vault.
+- Características:
+   - Uma imagem pode ter múltiplas assinaturas, cada uma vinculada a uma chave mestra distinta.
+   - As assinaturas são associadas ao OCID da imagem, garantindo rastreabilidade.
+   - O processo de assinatura exige o uso de uma chave RSA assimétrica do OCI Vault, fortalecendo a validação da integridade.
+
+### 🤝 3. Trusted Sources – Fontes Confiáveis
+
+- Administradores precisam garantir que imagens implantadas em produção venham de fontes confiáveis.
+- Imagens assinadas permitem verificar tanto a origem quanto a integridade.
+- É possível criar políticas de verificação de imagens no cluster, especificando quais chaves de criptografia devem ter sido usadas para assinar imagens.
+- Isso garante que apenas imagens assinadas com chaves autorizadas do OCI Registry possam ser implantadas, reforçando a conformidade e a segurança.
+
+
 # Enforcing the Use of Signed Images from OCIR
+
+### 📌 Visão Geral
+
+Garantir a integridade e autenticidade das imagens de contêiner é essencial em ambientes de produção. No Oracle Container Engine for Kubernetes (OKE), é possível forçar o uso de imagens assinadas do Oracle Cloud Infrastructure Registry (OCIR), fortalecendo a segurança do ciclo de vida das aplicações.
+
+### 🗝️ Assinaturas de Imagens no OCIR
+
+- Uma imagem no OCIR pode ter múltiplas assinaturas, cada uma vinculada a uma chave mestra de criptografia diferente.
+- Essa associação multichave adiciona camadas extras de segurança ao processo de verificação.
+
+### ⚙️ Políticas de Verificação de Imagens
+
+- Administradores podem definir até cinco chaves mestras de criptografia em uma image verification policy do cluster.
+- Se nenhuma chave for especificada:
+   - Qualquer imagem assinada pode ser puxada, independentemente da chave usada.
+   - Imagens não assinadas também podem ser puxadas, comprometendo a segurança.
+
+### 🖇️ Identificação de Imagens no OCIR
+
+Cada imagem é identificada de forma única por:
+
+1. Nome do repositório
+2. Tag
+3. Digest alfanumérico
+
+O digest garante precisão e integridade na recuperação da imagem.
+
+- No Image Information tab do OCIR, é possível obter:
+   - O full path da imagem.
+   - O digest correspondente.
+
+### 🔐 Uso de Digest em Manifests
+
+- Ao habilitar a política de verificação de imagens, todas as referências a imagens em pods e manifests devem usar o digest, e não apenas tags.
+- Essa mudança exige a modificação de manifests existentes.
+- Para cenários excepcionais, é possível sobrescrever a política adicionando a annotation:
+
+```bash
+oracle.image-policy.k8s.io/break-glass: "true"
+```
+
+### 🛡️ Permissões Necessárias
+
+Para reforçar a segurança, é necessário conceder permissões específicas:
+
+1. Uso de chaves do OCI Vault
+   - Exemplo de política:
+   ```bash
+     allow any user to use keys in tenancy where request.user.id = '<cluster-ocid>'
+   ```
+
+2. Acesso a repositórios no OCIR
+    - Exemplo de política:
+    ```bash
+    allow any user to read repos in tenancy where request.user.id = '<cluster-ocid>'
+    ```
+
+### ✅ Conclusão
+
+A segurança de imagens no OKE é um pilar essencial para proteger aplicações conteinerizadas. O processo de enforcement de imagens assinadas garante:
+
+- Integridade (uso de digests e assinaturas).
+- Fontes confiáveis (políticas de verificação com chaves específicas).
+- Flexibilidade controlada (uso de annotations para exceções).
+
+
+
+
 
 # Encrypting Data At Rest and Data in Transit with the Block Volume Service
 
