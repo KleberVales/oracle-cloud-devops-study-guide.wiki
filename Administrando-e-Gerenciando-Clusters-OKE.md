@@ -208,4 +208,112 @@ Para habilitar o VPA, é necessário:
 
 # Upgrading Cluster to Newer Kubernetes Versions
 
+### 🧠 Visão Geral
+
+Ao criar um cluster no Container Engine for Kubernetes (OKE), você escolhe a versão do Kubernetes tanto para os nós de control plane quanto para os nós de trabalho. Cada node pool pode operar em uma versão própria, e dentro de um mesmo pool os nós também podem ter versões diferentes, respeitando as regras de compatibilidade.
+
+### 🔢 Formato de Versionamento
+
+O Kubernetes adota o formato de versão x.y.z:
+
+- x: major release (quebra de compatibilidade)
+- y: minor release (novos recursos e melhorias)
+- z: patch release (correções de bugs)
+
+Exemplo: 1.27.2 indica major 1, minor 27 e patch 2.
+
+### ⚖️ Política de Skew de Versão
+
+O Kubernetes permite que os nós de trabalho estejam atrasados em relação ao control plane, desde que não ultrapassem o limite máximo de diferença:
+
+- Até duas versões menores de defasagem para releases anteriores ao 1.28
+- Até três versões menores de defasagem a partir do 1.28 
+
+Se a diferença for maior ou se o nó de trabalho estiver em versão superior ao control plane, a comunicação torna-se incompatível.
+
+### 🔄 Atualizando os Nós de Control Plane
+
+1. Inicie o processo de upgrade pelo OKE, selecionando a nova versão de Kubernetes.
+2. O serviço aplica a atualização de forma orquestrada e automática em todos os control plane nodes.
+3. Graças à alta disponibilidade, não há downtime perceptível nas aplicações durante o upgrade.
+
+### 🛠️ Atualizando os Nós de Trabalho
+
+Após o sucesso do control plane, você pode:
+
+- Criar novos node pools já na versão atualizada.
+- Atualizar pools existentes, desde que a versão ainda siga a política de skew.
+- Manter pools legados até que atinjam compatibilidade, sem impactar o cluster.
+
+### ✅ Resumo e Boas Práticas
+
+- Planeje upgrades respeitando a política de skew para evitar incompatibilidades.
+- Priorize sempre o upgrade do control plane antes dos nós de trabalho.
+- Aproveite a capacidade de múltiplos node pools para migrar workloads gradualmente.
+- Valide o funcionamento das aplicações e ajuste limites de recursos depois de cada upgrade.
+
 # Configuring DNS Server for Kubernetes Clusters
+
+### 🌐 Visão Geral
+
+Todo cluster Kubernetes inclui um servidor DNS embutido para resolução de nomes. Até a versão 1.14, o padrão era o kube-dns; a partir da 1.14 o CoreDNS passa a ser o DNS padrão em clusters criados pelo Container Engine for Kubernetes (OKE). Em clusters básicos, personalizações do CoreDNS podem ser removidas durante atualizações internas, enquanto em clusters aprimorados elas persistem.
+
+### ⚙️ CoreDNS no Cluster
+
+O CoreDNS roda como um Deployment com réplicas (por padrão 3), no namespace kube-system. Ele depende de um Service para expor as consultas DNS ao cluster, de acesso ao API Server e de um ConfigMap contendo o Corefile, que define o comportamento do servidor DNS.
+
+### 📝 Personalizando o CoreDNS
+
+1. Crie um arquivo YAML com um ConfigMap:
+   - apiVersion: v1
+   - kind: ConfigMap
+   - metadata:
+      - name: coredns-custom
+      - namespace: kube-system
+   - data:
+      - <domínio>.server: bloco de configurações personalizado (arquivo deve ter extensão .server)
+
+2. No bloco de configuração, use diretivas do CoreDNS. Por exemplo, para encaminhar consultas de example.com:
+
+```yaml
+example.com.server: |
+  example.com:53 {
+    forward . 1.1.1.1
+  }
+```
+
+### 🚀 Aplicando e Validando
+
+- Aplique o ConfigMap:
+
+```bash
+kubectl apply -f coredns-custom.yaml
+
+```
+
+- Verifique se o ConfigMap está correto:
+
+```bash
+kubectl get configmap coredns-custom -n kube-system -o yaml
+
+```
+
+- Forçe o reload do CoreDNS deletando os pods:
+
+```bash
+kubectl delete pod -n kube-system -l k8s-app=kube-dns
+
+```
+
+### 🌍 External DNS
+
+O External DNS é um add-on que automatiza a criação e atualização de registros DNS em provedores externos (por exemplo, OCI DNS). Ele não é um servidor DNS, mas uma ferramenta de configuração. Para expor serviços, basta adicionar a annotation:
+
+```yaml
+metadata:
+  annotations:
+    external-dns.alpha.kubernetes.io/hostname: meuapp.exemplo.com
+
+```
+
+
