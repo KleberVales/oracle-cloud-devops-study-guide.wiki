@@ -105,7 +105,114 @@ Compreender esses conceitos fundamentais do Terraform é o primeiro passo para g
 
 # Terraform Commands
 
+### 📌 Visão Geral
+
+O Terraform CLI (Command Line Interface) é a ferramenta usada para interagir com o Terraform, permitindo criar, gerenciar e implantar recursos de infraestrutura como código. Ele é essencial para executar fluxos de trabalho de IaC de forma eficiente e automatizada.
+
+### 🔑 Principais Comandos do Terraform
+
+- terraform version
+   - Exibe a versão atual do Terraform instalada.
+   - Útil para garantir consistência em ambientes de equipe.
+
+- terraform init
+   - Prepara o diretório de trabalho para outros comandos.
+   - Inicializa a configuração do backend e baixa os providers e módulos necessários.
+   - É o primeiro passo antes de qualquer operação.
+
+- terraform validate
+   - Verifica se os arquivos de configuração estão sintaticamente válidos e consistentes.
+   - Ajuda a identificar erros antes de executar mudanças.
+
+- terraform plan
+   - Mostra as mudanças que serão aplicadas com base na configuração atual.
+   - Gera um plano de execução para revisão antes da aplicação.
+
+- terraform apply
+   - Executa as ações propostas no plano.
+   - Cria, atualiza ou remove recursos para alinhar a infraestrutura ao código.
+
+- terraform destroy
+   - Remove todos os recursos definidos na configuração.
+   - Útil para desmontar ambientes que não são mais necessários.
+
+- terraform output
+   - Exibe os valores de saída definidos no módulo raiz.
+   - Facilita o compartilhamento de informações entre configurações ou o resumo do estado atual.
+
+- terraform fmt
+   - Reorganiza os arquivos de configuração no estilo padrão do Terraform.
+   - Mantém consistência e legibilidade no código, facilitando a colaboração.
+
+### ✅ Conclusão
+
+Dominar esses comandos fundamentais do Terraform é essencial para gerenciar infraestrutura como código de forma eficiente, segura e colaborativa. Eles compõem o núcleo do fluxo de trabalho do Terraform, desde a inicialização até a destruição controlada de recursos.
+
 # Variables
+
+### 📌 Visão Geral
+
+As variáveis no Terraform permitem tornar as configurações mais dinâmicas, reutilizáveis e fáceis de manter. Elas possibilitam a parametrização dos arquivos de configuração, simplificando ajustes sem a necessidade de modificar diretamente os blocos de recursos.
+
+### 🏗️ Definição de Variáveis
+
+- Um bloco de variável pode conter:
+- description → explica a finalidade da variável.
+- type → define o tipo de dado (ex.: string, number, bool).
+- default → valor padrão usado caso nenhum outro seja fornecido.
+- validation → regras para garantir que o valor fornecido seja válido.
+
+Exemplo:
+```Hcl
+variable "compartment_ID" {
+  description = "OCI compartment OCID"
+  type        = string
+  default     = "default_compartment_ID"
+  validation {
+    condition     = length(var.compartment_ID) > 0
+    error_message = "compartment_ID must be provided."
+  }
+}
+
+variable "availability_domain" {
+  description = "OCI availability domain name"
+}
+```
+
+### 📦 Uso de Variáveis em Recursos
+
+As variáveis são referenciadas com o prefixo var. dentro dos blocos de recursos.
+
+Exemplo de uso em um recurso OCI Instance:
+```Hcl
+resource "oci_core_instance" "example_instance" {
+  availability_domain = var.availability_domain
+  compartment_id      = var.compartment_ID
+  # outros parâmetros...
+}
+
+```
+
+Isso garante que a instância seja criada no compartimento e domínio de disponibilidade definidos dinamicamente.
+
+### 📂 Arquivo terraform.tfvars
+
+- O arquivo terraform.tfvars é usado para atribuir valores às variáveis.
+- Ele separa os dados de configuração do código da infraestrutura, mantendo os arquivos mais limpos e organizados.
+
+Exemplo de terraform.tfvars:
+```Hcl
+compartment_ID       = "ocid1.compartment.oc1..aaaaexample"
+availability_domain  = "Uocm:PHX-AD-1"
+```
+Esses valores são automaticamente aplicados às variáveis definidas no código.
+
+### ✅ Benefícios do Uso de Variáveis
+
+- Flexibilidade: fácil adaptação a diferentes ambientes (dev, test, prod).
+- Reutilização: evita duplicação de código.
+- Manutenção simplificada: mudanças centralizadas em variáveis, sem alterar recursos diretamente.
+- Escalabilidade: facilita ajustes em grandes infraestruturas.
 
 # Provider
 
