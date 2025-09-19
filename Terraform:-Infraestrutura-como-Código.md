@@ -224,8 +224,198 @@ Esses valores são automaticamente aplicados às variáveis definidas no código
 
 # State 
 
+### 📌 Visão Geral
+
+O Terraform state é uma parte crítica do funcionamento do Terraform. Ele mantém o mapeamento entre os arquivos de configuração e os recursos reais criados na infraestrutura. O arquivo de estado padrão é chamado terraform.tfstate e é essencial para que o Terraform saiba o que já existe, o que precisa ser atualizado e o que deve ser destruído.
+
+### 🧩 Estrutura do State File
+
+O arquivo de estado é um JSON que contém:
+
+- Informações de versão do Terraform.
+- Recursos gerenciados e seus atributos.
+- Configurações e parâmetros usados na criação.
+- Metadados e dependências entre recursos.
+
+Esse detalhamento permite que o Terraform entenda a infraestrutura atual e planeje mudanças de forma precisa.
+
+### 🔄 Funções do State File
+
+- Rastreamento do estado atual: mantém informações sobre todos os recursos criados.
+- Gerenciamento de dependências: garante que recursos sejam criados, atualizados ou destruídos na ordem correta.
+- Controle de concorrência: utiliza state locking para evitar que múltiplas operações sejam executadas simultaneamente no mesmo arquivo, prevenindo conflitos.
+
+### 🔐 Segurança do State File
+
+- O arquivo pode conter dados sensíveis (atributos de recursos, credenciais, metadados).
+- Deve ser protegido contra acesso não autorizado.
+- Recomenda-se o uso de armazenamento remoto para maior segurança e colaboração.
+
+### 🌐 Armazenamento Remoto
+
+O Terraform suporta backends para armazenar o state file de forma remota, como:
+
+- OCI Object Storage Buckets
+- OCI Resource Manager
+- HashiCorp Cloud
+
+Benefícios:
+
+- Segurança aprimorada (criptografia e controle de acesso).
+- Colaboração em equipe (acesso compartilhado e seguro).
+- Recuperação de desastres (backup e versionamento).
+
 # Preparing the environment 
+
+### 📌 Visão Geral
+
+Antes de criar sua primeira configuração Terraform com Oracle Cloud Infrastructure (OCI), é necessário preparar o ambiente. Esse processo garante que o Terraform esteja instalado corretamente e que a autenticação com o OCI seja configurada de forma segura e eficiente.
+
+### 🖥️ Instalação do Terraform
+
+- Download: obtenha o pacote Terraform adequado para seu sistema operacional.
+- Extração: descompacte os arquivos baixados.
+- PATH: adicione o binário do Terraform ao PATH do sistema para acesso via terminal.
+- Verificação: execute terraform version para confirmar a instalação.
+
+### ☁️ Uso do OCI Cloud Shell
+
+- O Cloud Shell é um ambiente de shell baseado em navegador, já pré-configurado com Terraform.
+- Ele vem integrado ao seu tenancy OCI, pronto para uso imediato.
+- Neste curso, os exemplos utilizam o Cloud Shell para simplificar a reprodução dos passos.
+
+### 🔑 Ordem de Avaliação de Parâmetros no Terraform
+
+O Terraform verifica os parâmetros de autenticação na seguinte ordem de prioridade:
+
+1. Configuração no provider block → maior prioridade.
+2. Variáveis de ambiente (ex.: export OCI_TENANCY_OCID=...).
+3. Perfil não padrão no arquivo de configuração do OCI (ex.: dev).
+4. Perfil DEFAULT no arquivo de configuração do OCI → usado como fallback.
+
+### 🐧 Exemplo em Linux
+
+- Exportar variáveis de ambiente diretamente:
+```bash
+
+export OCI_TENANCY_OCID="ocid1.tenancy.oc1..example"
+export OCI_USER_OCID="ocid1.user.oc1..example"
+export OCI_REGION="us-ashburn-1"
+
+```
+- Também é possível definir essas variáveis em perfis bash para carregamento automático.
+
+### 🪟 Exemplo em Windows
+
+- Definir variáveis de ambiente via PowerShell ou Configurações do Sistema.
+
+### 🔐 Autenticação com Security Token
+
+- O security token pode ser usado em vez de chaves de API.
+- O provider block fica mais simples, pois o token já contém as credenciais necessárias.
+- O token expira automaticamente após um período, garantindo segurança adicional.
 
 # Terraform Workflow 
 
+### 📌 Visão Geral
+
+Nesta lição, aprendemos a criar a primeira configuração Terraform no Oracle Cloud Infrastructure (OCI) e a navegar pelo workflow básico do Terraform. O processo envolve desde a escrita do arquivo de configuração até a criação e destruição de recursos, garantindo um ciclo completo de provisionamento de infraestrutura como código.
+
+### 🧩 Estrutura do Workflow Terraform
+
+1. Terraform Configuration File (main.tf)
+   - Arquivo escrito em HCL (HashiCorp Configuration Language).
+   - Contém blocos de provider, resources e variáveis.
+   - Exemplo inicial: criação de um VCN (Virtual Cloud Network) no OCI.
+
+2. terraform init
+   - Inicializa o ambiente de trabalho.
+   - Faz download dos providers necessários (ex.: oracle/oci).
+   - Cria a pasta .terraform e arquivos de log.
+
+3. terraform plan
+   - Compara a configuração com o estado atual da infraestrutura.
+   - Gera um plano de execução mostrando o que será criado, alterado ou destruído.
+   - Exemplo: plano indicando a criação de 1 recurso (VCN).
+
+4. terraform apply
+   - Aplica as mudanças descritas no plano.
+   - Cria, atualiza ou remove recursos para alinhar a infraestrutura ao código.
+   - Exige confirmação com "yes".
+   - Exibe o OCID do recurso criado (ex.: VCN01).
+
+5. terraform destroy
+   - Remove todos os recursos definidos na configuração.
+   - Lê o state file e garante a ordem correta de destruição.
+   - Exige confirmação com "yes".
+   - Exemplo: remoção do VCN criado anteriormente.
+
+### 🖥️ Demonstração no OCI Cloud Shell
+
+- Utilização do Code Editor no Console OCI para criar o diretório iac e o arquivo main.tf.
+- Configuração inicial do provider block (com linhas comentadas para Cloud Shell).
+- Criação do recurso oci_core_virtual_network com parâmetros:
+   - compartment_id (OCID do compartimento iac).
+   - cidr_block, dns_label e display_name.
+- Execução dos comandos init, plan, apply e destroy diretamente no Cloud Shell.
+
+
+
 # Change infrastructure - updating your configuration files
+
+### 📌 Visão Geral
+
+Nesta lição, aprendemos como modificar configurações Terraform para adicionar mais recursos, melhorar a reutilização e aumentar a capacidade de gerenciamento da infraestrutura. O processo envolve:
+
+- Uso de variáveis.
+- Separação do arquivo main.tf em múltiplos arquivos (variables.tf, provider.tf, etc.).
+- Criação de um arquivo terraform.tfvars para armazenar valores específicos do ambiente.
+- Implementação de módulos para encapsular e reutilizar recursos.
+
+### 🗂️ Organização dos Arquivos
+
+- main.tf → contém a configuração principal (providers, recursos, módulos).
+- variables.tf → define variáveis como region, compartment_ocid, vcn01_cidr_block, vcn01_display_name.
+- provider.tf → armazena o bloco de configuração do provider.
+- terraform.tfvars → contém os valores atribuídos às variáveis, permitindo reutilização em diferentes ambientes.
+
+O Terraform combina automaticamente todos os arquivos .tf no diretório antes de aplicar, garantindo a ordem correta.
+
+### 🔧 Uso de Variáveis
+
+- Substituímos valores fixos por variáveis (var.region, var.compartment_ocid, etc.).
+- Isso aumenta a flexibilidade e facilita a manutenção.
+- O arquivo terraform.tfvars permite definir valores diferentes para cada ambiente (ex.: dev, test, prod).
+
+### 📦 Introdução a Módulos
+
+- Criamos um diretório vcn_module para encapsular a criação de uma VCN (Virtual Cloud Network).
+- Estrutura do módulo:
+   - main.tf → define o recurso (oci_core_virtual_network).
+   - variables.tf → declara variáveis usadas dentro do módulo.
+   - outputs.tf → expõe valores que podem ser reutilizados fora do módulo (ex.: OCID da VCN).
+- No main.tf da raiz, substituímos o bloco de recurso pela invocação do módulo:
+
+```Hcl
+module "vcn01" {
+  source              = "./vcn_module"
+  compartment_ocid    = var.compartment_ocid
+  vcn01_cidr_block    = var.vcn01_cidr_block
+  vcn01_display_name  = var.vcn01_display_name
+}
+```
+
+### 🔄 Execução do Workflow
+
+1. terraform init → reexecutado após introduzir módulos, para validar e baixar dependências.
+2. terraform plan → mostra o plano de execução, agora baseado no módulo.
+3. terraform apply → cria a VCN conforme definido no módulo.
+4. Reuso do módulo → copiamos a invocação do módulo para criar uma segunda VCN (vcn02), desta vez passando valores diretamente no bloco do módulo.
+
+### ✅ Conclusão
+
+- Separar arquivos (main.tf, variables.tf, provider.tf, terraform.tfvars) melhora a organização e legibilidade.
+- O uso de variáveis e tfvars permite reutilização e flexibilidade entre ambientes.
+- A criação de módulos promove padronização, reuso e escalabilidade da infraestrutura.
+- Esse é o primeiro passo para explorar recursos mais avançados, como o OCI Resource Manager.
+
