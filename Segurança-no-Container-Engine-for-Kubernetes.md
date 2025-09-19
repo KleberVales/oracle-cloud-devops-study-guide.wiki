@@ -260,10 +260,73 @@ A segurança de imagens no OKE é um pilar essencial para proteger aplicações 
 - Fontes confiáveis (políticas de verificação com chaves específicas).
 - Flexibilidade controlada (uso de annotations para exceções).
 
-
-
-
-
 # Encrypting Data At Rest and Data in Transit with the Block Volume Service
 
+### 📌 Visão Geral
+
+O Oracle Cloud Infrastructure (OCI) Block Volume Service garante que todos os volumes de bloco e seus backups sejam criptografados em repouso (at rest) usando AES 256 bits. Por padrão, a criptografia é feita com chaves gerenciadas pela Oracle, mas você pode optar por usar chaves próprias criadas e gerenciadas no OCI Vault.
+
+Além disso, o serviço também oferece criptografia em trânsito (in-transit encryption) para conexões entre instâncias e volumes de bloco, aumentando a segurança dos dados durante a transmissão.
+
+### 🔑 Criptografia em Repouso (Data at Rest)
+
+- Padrão: Oracle-managed keys.
+- Opcional: User-managed keys via OCI Vault.
+- Se uma chave for desassociada, o volume volta a usar a chave padrão da Oracle.
+- O etcd e os segredos do Kubernetes também são criptografados em repouso automaticamente.
+
+### 🔄 Criptografia em Trânsito (Data in Transit)
+
+- Paravirtualized attachments (VMs) → suportam criptografia em trânsito.
+- iSCSI attachments (bare metal) → alguns shapes suportam criptografia em trânsito.
+- Controlada pela propriedade isPVEncryptionInTransitEnabled em cada node pool.
+- Pode ser configurada via Console, CLI ou API.
+
+### ⚙️ Configuração em Kubernetes (PVCs e StorageClasses)
+
+Ao criar Persistent Volume Claims (PVCs) com Block Volume Service, você pode definir:
+
+1. Chave de criptografia (kms-key-id)
+   - Define o OCID da chave mestra no Vault.
+   - Garante que os dados sejam criptografados com a chave escolhida.
+
+2. Tipo de anexo (attachment-type)
+   - paravirtualized ou iSCSI.
+   - Necessário definir como paravirtualized quando a criptografia em trânsito estiver habilitada.
+
+3. Criptografia em trânsito (isPVEncryptionInTransitEnabled)
+   - Ativa ou desativa a criptografia em trânsito por node pool.
+
+### 📊 Interações entre Configurações
+
+isPVEncryptionInTransitEnabled | attachment-type | kms-key-id definido | Resultado
+-- | -- | -- | --
+true | paravirtualized | user-managed key | Criptografia em repouso e em trânsito com chave do usuário
+true | paravirtualized | não definido | Criptografia em repouso e em trânsito com chave Oracle
+true | iSCSI | qualquer valor | Erro (não suportado)
+false | paravirtualized | user-managed key | Criptografia apenas em repouso com chave do usuário
+false | paravirtualized | não definido | Criptografia apenas em repouso com chave Oracle
+false | iSCSI | user-managed key | Criptografia apenas em repouso com chave do usuário
+false | iSCSI | não definido | Criptografia apenas em repouso com chave Oracle
+
+### 🛠️ Exemplo de Provisionamento
+
+1. Criar uma StorageClass com:
+   - provisioner: blockvolume.csi.oraclecloud.com
+   - attachment-type: paravirtualized
+   - kms-key-id: <OCID da chave no Vault> (opcional)
+
+2. Criar um PVC usando essa StorageClass.
+
+3. Configurar o node pool com isPVEncryptionInTransitEnabled=true via Console, CLI ou API.
+
+### ✅ Conclusão
+
+- Criptografia em repouso é sempre aplicada (Oracle ou user-managed keys).
+- Criptografia em trânsito depende do tipo de anexo e da configuração do node pool.
+- OKE oferece flexibilidade para usar chaves próprias no Vault, garantindo maior controle e conformidade.
+
+
+
 # Encrypting Data At Rest and Data in Transit with the File Storage Service
+
