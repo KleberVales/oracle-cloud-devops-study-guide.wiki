@@ -330,3 +330,57 @@ false | iSCSI | não definido | Criptografia apenas em repouso com chave Oracle
 
 # Encrypting Data At Rest and Data in Transit with the File Storage Service
 
+### 📌 Visão Geral
+
+O Oracle Cloud Infrastructure (OCI) File Storage Service (FSS) oferece um sistema de arquivos totalmente gerenciado, altamente disponível e escalável. A segurança é um dos pilares do serviço, garantindo que os dados estejam protegidos tanto em repouso (at rest) quanto em trânsito (in transit).
+
+### 🛡️ Data at Rest Encryption
+
+- Criptografia padrão: Todos os sistemas de arquivos e snapshots são criptografados em repouso usando AES-256.
+- Oracle-managed keys: Por padrão, a Oracle gerencia as chaves de criptografia.
+- Customer-managed keys (CMK): Você pode optar por usar chaves próprias armazenadas no OCI Vault, garantindo maior controle e conformidade.
+- Rotação de chaves: Se você usar CMKs, pode definir políticas de rotação periódica para reforçar a segurança.
+- Snapshots: Herdam automaticamente a política de criptografia do sistema de arquivos de origem.
+
+### 🔄 Data in Transit Encryption
+
+- O acesso ao File Storage Service é feito via NFS v3.
+- Criptografia em trânsito é garantida por meio de TLS (Transport Layer Security) quando configurado com Kerberos.
+- NFS Kerberos Security:
+   - Permite autenticação forte e criptografia de tráfego entre clientes e o mount target.
+   - Suporta modos de segurança como krb5 (autenticação), krb5i (integridade) e krb5p (privacidade, com criptografia completa).
+- Rede segura: Além da criptografia, recomenda-se restringir o acesso ao mount target usando:
+   - VCN Security Lists ou Network Security Groups (NSGs).
+   - Export Options para limitar acesso por IP, usuário UNIX e permissões específicas.
+
+### ⚙️ Camadas de Segurança no File Storage Service
+
+O FSS aplica múltiplas camadas de segurança, cada uma reforçando a proteção dos dados:
+
+1. IAM Policies – controlam quem pode criar, listar e gerenciar sistemas de arquivos, mount targets e exports.
+2. Network Security – define quais IPs ou CIDRs podem acessar o mount target.
+3. NFS Export Options – aplicam restrições por IP, usuário e privilégios de root.
+4. NFS v3 UNIX Security – permissões de leitura/escrita baseadas em usuários e grupos UNIX.
+5. NFS v3 Kerberos Security – autenticação e criptografia de tráfego em nível de protocolo.
+
+### ✅ Boas Práticas
+
+- Sempre habilitar criptografia em repouso (já é padrão).
+- Usar CMKs no OCI Vault para workloads críticos ou que exigem conformidade regulatória.
+- Habilitar Kerberos com krb5p para garantir criptografia ponta a ponta em trânsito.
+- Restringir acesso de rede ao mount target apenas a IPs e sub-redes autorizadas.
+- Aplicar export options para limitar privilégios e reforçar isolamento.
+
+### 📊 Resumo
+
+Cenário | Data at Rest | Data in Transit | Recomendação
+-- | -- | -- | --
+Padrão (Oracle-managed keys) | AES-256 com chaves Oracle | NFS sem criptografia | Usar apenas para ambientes de baixo risco
+Customer-managed keys (Vault) | AES-256 com CMKs | NFS sem criptografia | Maior controle sobre chaves
+Kerberos habilitado | AES-256 (Oracle ou CMKs) | NFS com krb5/krb5i/krb5p | Melhor prática para produção
+
+### 🚀 Conclusão
+
+O File Storage Service no OCI garante segurança de dados em múltiplos níveis. Com criptografia em repouso habilitada por padrão e a possibilidade de ativar criptografia em trânsito via Kerberos, você pode adaptar a solução às necessidades de conformidade e segurança da sua organização.
+
+
