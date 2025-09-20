@@ -1,5 +1,40 @@
 # Resource Manager Introduction and concepts
 
+O OCI Resource Manager é um serviço gerenciado da Oracle Cloud Infrastructure (OCI) que automatiza o provisionamento e a gestão de recursos de nuvem utilizando Terraform. Ele permite que equipes de DevOps e administradores de infraestrutura gerenciem ambientes de forma consistente, segura e eficiente, sem precisar executar comandos do Terraform manualmente.
+
+### Conceitos-Chave
+
+- Configuration Source Provider
+Permitem acessar configurações externas e integrá-las com a OCI. Suportam provedores como Bitbucket, Bitbucket Cloud, GitHub e GitLab, garantindo integração com sistemas de controle de versão.
+
+- Configuration
+Refere-se ao conjunto de arquivos Terraform que definem variáveis, recursos e provedores. É a base de toda a infraestrutura gerenciada pelo Resource Manager.
+
+- Stacks
+Representam uma coleção de configurações Terraform que definem e organizam recursos de infraestrutura como uma unidade única, facilitando consistência e reutilização.
+
+- Actions (Ações disponíveis em um Stack)
+   - Plan: mostra as mudanças que seriam aplicadas antes de executar.
+   - Apply: cria ou atualiza os recursos definidos na configuração.
+   - Destroy: remove os recursos previamente criados.
+   - Edit: permite alterar a configuração.
+   - Drift Detection: detecta diferenças entre a configuração declarada e a infraestrutura real.
+   - Import State: importa o estado atual de recursos já existentes para o Terraform.
+
+- Jobs
+Representam as operações executadas em stacks (criação, atualização ou destruição).
+
+   - Accepted: requisição recebida.
+   - In Progress: em execução.
+   - Succeeded: concluído com sucesso.
+   - Failed: execução falhou.
+   - Cancelling: em processo de cancelamento.
+   - Canceled: operação cancelada.
+
+- Templates
+Modelos padronizados de configuração que permitem reutilizar padrões de infraestrutura em diferentes ambientes. Garantem consistência, reduzem erros e aceleram o processo de provisionamento.
+
+
 # Creating your first stack
 
 Nesta seção, veremos como criar o primeiro stack no OCI Resource Manager, passo a passo, utilizando uma configuração Terraform existente.
@@ -44,6 +79,51 @@ Após o upload, o wizard pedirá os valores das variáveis definidas no código 
 - Outras exigem entrada manual, como:
    - subnet_cidr_block → exemplo: 10.0.1.0/24
    - vcn_name → exemplo: vcn01
+
+### Passo 4 – Revisão e Criação do Stack
+
+- Revise as informações.
+- Clique em Create (sem selecionar Run Apply automatically para ver todos os passos).
+- Agora o stack está criado e pronto para execução.
+
+### Passo 5 – Executando o Plan
+
+- Vá até o stack e selecione Plan.
+- O Resource Manager exibirá os logs em tempo real.
+- O resultado mostrará:
+   - Resources to add
+   - Resources to change
+   - Resources to destroy
+- Exemplo de saída:
+   - 2 recursos a serem adicionados
+   - Nada para modificar ou destruir
+
+### Passo 6 – Executando o Apply
+
+- Após revisar o plan, clique em Apply.
+- Os logs são exibidos, e ao final você verá a mensagem Apply Complete.
+- Agora os recursos definidos no Terraform foram criados na OCI.
+
+### Passo 7 – Verificação dos Recursos
+
+- Navegue até Networking → Virtual Cloud Networks.
+- Confirme que as VCNs e subnets foram criadas conforme a configuração.
+
+### Passo 8 – Editando um Stack
+
+Existem duas formas principais de editar um stack:
+
+1. Upload de novo .zip
+   - Clique em Edit Stack.
+   - Faça upload de um novo .zip com alterações no Terraform.
+   - Exemplo: alterar o VCN Name de vcn01 para vcn02.
+   - Execute novamente Plan → Apply.
+
+2. Editar diretamente no Code Editor da OCI
+   - Acesse Edit Terraform Configuration in Code Editor.
+   - Modifique arquivos diretamente no console (ex.: mudar vcn02 para vcn03).
+   - Salve as alterações.
+   - Rode Plan ou Apply diretamente do editor.
 
 
 
