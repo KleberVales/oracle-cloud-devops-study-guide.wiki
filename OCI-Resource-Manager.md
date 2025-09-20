@@ -1,7 +1,176 @@
 # Resource Manager Introduction and concepts
+
 # Creating your first stack
+
 # Using Source Providers
+
+O OCI Resource Manager permite usar Terraform Source Providers como repositórios de configuração. Isso garante integração com sistemas de versionamento de código e facilita o gerenciamento centralizado das suas configurações IaC.
+
+### Provedores Suportados
+
+O OCI suporta os seguintes serviços como Configuration Source Providers:
+
+- GitHub
+- GitLab
+- Bitbucket Cloud
+- Bitbucket Server
+
+### Fluxo de Trabalho
+
+1. Criar o repositório
+   - Configure um repositório no provedor de sua escolha (ex.: GitHub) contendo seus arquivos Terraform (.tf).
+   - Configure um arquivo .gitignore para evitar o versionamento de arquivos indesejados, como terraform.tfstate e *.tfvars.
+
+2. Gerenciar autenticação
+   - No caso do GitHub, você pode:
+      - Adicionar uma SSH Key à sua conta (usando a chave pública do Cloud Shell).
+      - Criar um Personal Access Token (classic) com permissões:
+         - repo
+         - repo_status
+         - repo_deployment
+         - public_repo
+
+3. Criar o Source Provider no OCI
+   - Acesse: Developer Services → Resource Manager → Configuration Source Providers.
+   - Informe:
+      - Nome do provider (ex.: iac_github).
+      - Compartimento.
+      - Endpoint (github.com para contas públicas).
+      - Token de acesso.
+   - Valide a conexão para confirmar que o provedor foi configurado corretamente.
+
+4. Criar o Stack usando o Source Provider
+   - Vá para Resource Manager → Stacks → Create Stack.
+   - Selecione Source Code Control System.
+   - Escolha o provedor configurado (ex.: GitHub) e selecione o repositório/branch.
+   - Informe os valores de variáveis definidas no Terraform (ex.: VCN name, CIDR block).
+   - Finalize a criação do stack.
+
+5. Executar Plan e Apply
+   - Como em qualquer stack, rode:
+      - Plan → mostra os recursos a serem criados, modificados ou destruídos.
+      - Apply → aplica as mudanças e cria/atualiza os recursos na OCI.
+
+### Atualizando a Configuração
+
+1. Para mudar recursos, basta:
+   - Alterar os arquivos Terraform localmente (ex.: renomear vcn01 para vcn02).
+   - Fazer commit e push para o repositório remoto.
+   - Rodar Plan ou Apply no Resource Manager.
+
+2. O OCI detectará as mudanças automaticamente e aplicará os ajustes (criando, alterando ou destruindo recursos conforme necessário).
+
+
+
 # Importing existing infrastructure  
+
+O OCI Resource Manager permite importar infraestrutura já existente em um compartimento e gerar automaticamente a configuração Terraform correspondente. Esse processo é útil quando você deseja começar a gerenciar recursos existentes como código, sem precisar recriá-los manualmente.
+
+### 🔹 Passos principais do processo
+
+1. Seleção do Compartimento
+   - Durante a criação de um novo stack, é possível escolher um compartimento existente que contém os recursos que serão importados.
+
+2. Varredura dos Recursos
+   - O Resource Manager escaneia o compartimento e identifica os recursos existentes.
+   - É possível limitar a importação apenas a determinadas categorias (ex.: Core para redes VCN).
+
+3. Criação da Configuração
+   - Após a descoberta, o Resource Manager gera os arquivos Terraform automaticamente:
+      - vars.tf → contém as variáveis do projeto.
+      - provider.tf → define as informações do provedor (Oracle).
+      - core.tf → inclui os recursos descobertos, como VCNs e sub-recursos criados automaticamente.
+
+4. Inclusão no Stack
+   - Toda a configuração gerada é adicionada ao stack, permitindo que a infraestrutura existente passe a ser gerenciada como código (IAC – Infrastructure as Code).
+
 # Drift Detection
+
+Drift Detection é um recurso do OCI Resource Manager que identifica diferenças (drift) entre a infraestrutura definida nos arquivos Terraform e o estado real dos recursos na nuvem.
+
+O drift ocorre quando alterações manuais são feitas diretamente na infraestrutura, fora do Terraform, causando inconsistência, riscos de conformidade e perda de controle da infraestrutura como código (IaC).
+
+### 🔹 Como funciona o Drift Detection
+   1. Execução da Drift Detection
+      - O Terraform analisa o estado atual da infraestrutura e o compara com o estado definido nos arquivos de configuração.
+      - Um relatório é gerado caso sejam encontradas diferenças.
+
+   2. Análise do Relatório
+      - O relatório destaca quais recursos estão diferentes do esperado.
+      - Exemplo: se uma regra de segurança foi adicionada manualmente em uma lista de segurança (Security List), o relatório mostrará a regra ausente nos arquivos Terraform.
+
+   3. Correção da Configuração
+      - Com base no relatório, o próximo passo é atualizar os arquivos Terraform (por exemplo, adicionando a regra manualmente criada).
+      - Isso garante que os arquivos reflitam corretamente o estado atual da infraestrutura.
+
+   4. Execução do Terraform Plan
+      - O terraform plan exibe as mudanças que serão aplicadas para alinhar a infraestrutura com os arquivos de configuração.
+
+   5. Execução do Terraform Apply
+      - O terraform apply aplica as mudanças, garantindo que a infraestrutura corresponda ao estado esperado.
+
+   6. Nova Execução da Drift Detection
+      - Após aplicar as alterações, recomenda-se executar novamente o drift detection para confirmar que não há mais divergências.
+
+
 # Templates 
+
+No OCI Resource Manager, os templates fornecem configurações padronizadas que simplificam e automatizam o provisionamento e a gestão de recursos na nuvem.
+
+Eles permitem definir padrões de infraestrutura comuns e reutilizá-los em diferentes ambientes, garantindo consistência, escalabilidade e eficiência.
+
+### 🔹 Tipos de Templates
+   - Oracle-provided templates: modelos prontos oferecidos pela Oracle, incluindo quickstarts, service templates e architecture-based templates.
+   - Private templates: criados pelos próprios usuários a partir de suas configurações Terraform.
+
+### 🔹 Como funcionam os Templates
+   - 1. Definição da configuração
+      - Você inicia com seus arquivos Terraform (.tf) que definem variáveis, recursos e provedores.
+
+   - 2. Criação do Template
+      - Os arquivos são agrupados em um template privado, que encapsula toda a configuração necessária.
+
+   - 3. Reutilização do Template
+      - Com um único template, é possível criar vários stacks (stack01, stack02, stack03...).
+      - Isso acelera a criação de ambientes padronizados em diferentes compartimentos ou regiões.
+
+   - 4. Uso do schema.yaml (opcional)
+      - Permite personalizar os diálogos de entrada de variáveis exibidos ao usuário na criação do stack.
+      - Melhora a usabilidade e deixa os templates mais profissionais, exibindo nomes amigáveis e campos organizados em grupos lógicos.
+
+   - 5. Criação de um Stack a partir do Template
+      - Navegue até Developer Services → Stacks → Create Stack → Template.
+      - É possível escolher entre Oracle Templates ou Private Templates.
+      - Ao selecionar um template privado, basta preencher os parâmetros (ex.: CIDR Blocks, nomes de VCNs) e criar o stack.
+
+
 # Remote-exec and endpoints
+
+O Resource Manager permite executar comandos em instâncias provisionadas por meio do provisioner remote-exec. Essa funcionalidade é útil para configurar automaticamente recursos após o provisionamento.
+
+- 🔹 Execução em Instâncias Públicas
+   - Quando a instância é criada em uma sub-rede pública com IP público e regras corretas de Security Lists ou NSGs, o remote-exec consegue se conectar via SSH diretamente.
+   - Dessa forma, comandos podem ser executados de forma automática após o provisionamento.
+
+- 🔹 Desafio em Instâncias Privadas
+   - Para instâncias criadas em sub-redes privadas, o remote-exec não consegue acessar diretamente via SSH.
+   - Nesse caso, é necessário configurar um Resource Manager Private Endpoint.
+
+- 🔹 Private Endpoints
+   - Permitem que o Resource Manager se conecte a instâncias em sub-redes privadas, garantindo segurança e isolamento de rede.
+   - Podem ser criados:
+      - Pelo Console OCI
+      - Como parte da stack Terraform, adicionando o recurso de Private Endpoint no código.
+   - Requisitos:
+      - Uma VCN e uma sub-rede já definidos na configuração.
+
+- 🔹 Configuração Terraform
+1. Recurso Private Endpoint – define o endpoint privado na sub-rede escolhida.
+2. Data Block – relaciona a instância privada ao endpoint que será usado.
+3. Remote-exec Provisioner – utiliza o host do data block e executa os comandos desejados na instância privada.
+
+
+
+
+
+
