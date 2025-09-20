@@ -1,4 +1,4 @@
-# Managing Worker Node Capacity Types
+# Gerenciando Tipos de Capacidade dos Worker Nodes
 
 No Container Engine for Kubernetes (OKE), o tipo de capacidade escolhido para os worker nodes impacta diretamente a disponibilidade dos workloads e os custos de execução. Existem três opções principais:
 
@@ -45,7 +45,7 @@ A escolha do tipo de capacidade dos worker nodes no OKE é estratégica para equ
 - Reservada → garantia de capacidade.
 - Preemptível → economia para workloads tolerantes a falhas.
 
-# Using Custom Cloud-init Initialization Scripts to Set Up Managed Nodes
+# Usando Scripts Personalizados de Inicialização Cloud-init para Configurar Manage Nodes
 
 ### 📌 Visão Geral
 
@@ -93,7 +93,7 @@ Por padrão, os nós gerenciados usam o modo permissivo. Para ativar o modo enfo
 - Flexibilidade total na configuração de nós gerenciados
 - Conformidade corporativa com políticas específicas
 
-# Kubernetes Metrics Server Overview
+# Visão Geral do Metrics Server do Kubernetes
 
 ### 🧠 O que é o Metrics Server?
 
@@ -120,7 +120,7 @@ Otimiza os valores de requests e limits de CPU/memória dos containers, com base
 
 O Metrics Server é um componente crítico para ambientes Kubernetes modernos, especialmente em clusters Oracle Cloud Infrastructure (OCI), onde a escalabilidade e o uso eficiente de recursos são essenciais. Embora não substitua ferramentas de observabilidade como Prometheus, ele é indispensável para habilitar HPA e VPA com dados confiáveis.
 
-# Kubernetes Horizontal POD autoscaler
+# Autoscaler Horizontal de Pods no Kubernetes
 
 ### 📌 Visão Geral
 
@@ -165,7 +165,7 @@ Para funcionar corretamente, o HPA depende de uma fonte de métricas, como o Kub
 
 O Horizontal Pod Autoscaler é uma solução versátil e eficiente para escalar aplicações Kubernetes de forma inteligente e automatizada. Ele se integra perfeitamente ao Container Engine for Kubernetes (OKE), oferecendo controle refinado sobre o uso de recursos e a resiliência das aplicações.
 
-# Kubernetes Vertical Pod autoscaler
+# Autoscaler Vertical de Pods no Kubernetes
 
 ### 📌 Visão Geral
 
@@ -206,7 +206,7 @@ Para habilitar o VPA, é necessário:
 - Manutenção automática: sem intervenção manual para reenfileirar pods.
 - Melhor desempenho: containers com recursos adequados têm menor latência e mais estabilidade.
 
-# Upgrading Cluster to Newer Kubernetes Versions
+# Atualizando o Cluster para Versões Mais Recentes do Kubernetes
 
 ### 🧠 Visão Geral
 
@@ -252,7 +252,7 @@ Após o sucesso do control plane, você pode:
 - Aproveite a capacidade de múltiplos node pools para migrar workloads gradualmente.
 - Valide o funcionamento das aplicações e ajuste limites de recursos depois de cada upgrade.
 
-# Configuring DNS Server for Kubernetes Clusters
+# Configurando o Servidor DNS para Clusters Kubernetes
 
 ### 🌐 Visão Geral
 
