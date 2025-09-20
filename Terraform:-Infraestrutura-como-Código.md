@@ -216,11 +216,232 @@ Esses valores são automaticamente aplicados às variáveis definidas no código
 
 # Provider
 
+### 📌 Visão Geral
+
+Um Terraform provider é um plugin que permite ao Terraform interagir com uma plataforma de infraestrutura específica — como Oracle Cloud Infrastructure (OCI), Docker, ou ambientes on-premises. Os providers são componentes essenciais que funcionam como uma ponte entre os arquivos de configuração do Terraform e os serviços que você deseja gerenciar.
+
+Cada provider implementa seu próprio conjunto de recursos, data sources e funcionalidades específicas, permitindo que você controle e automatize infraestrutura de forma consistente e centralizada.
+
+### 🧭 Tipos de Providers
+
+1. Cloud Providers
+   - Interagem com plataformas de nuvem como OCI, AWS, Google Cloud, entre outras.
+   - Permitem gerenciar VMs, redes, armazenamento e outros recursos de nuvem.
+
+2. On-Premises Providers
+   - Suportam infraestrutura local com ferramentas como VMware, OpenStack e Docker.
+   - Automatizam recursos físicos e virtuais em data centers privados.
+
+3. Specialized Providers
+   - Gerenciam serviços específicos como:
+      - DNS
+      - Bancos de dados (MySQL, PostgreSQL)
+      - CDNs
+      - Ferramentas de monitoramento (Prometheus)
+   - Expandem o uso do Terraform para além da infraestrutura tradicional.
+
+### ⚙️ Configuração de Providers
+
+- 🔹 Bloco required_providers
+
+Define o nome lógico do provider e sua origem:
+```Hcl
+
+terraform {
+  required_providers {
+    oci = {
+      source  = "oracle/oci"
+      version = ">= 4.0.0"
+    }
+  }
+}
+
+```
+
+source: indica onde buscar o plugin (Terraform Registry, repositório privado, etc.).
+
+version: garante compatibilidade e estabilidade ao definir a versão desejada.
+
+- 🔹 Bloco provider
+
+Contém os detalhes de autenticação e configuração:
+```Hcl
+
+provider "oci" {
+  tenancy_ocid     = var.tenancy_ocid
+  user_ocid        = var.user_ocid
+  fingerprint      = var.fingerprint
+  private_key_path = var.private_key_path
+  region           = var.region
+}
+
+```
+
+- Os valores podem ser definidos diretamente ou referenciados via terraform.tfvars.
+- Também é possível usar autenticação baseada em token, alterando os parâmetros conforme necessário.
+
+### ✅ Boas Práticas
+
+- Sempre defina o provider identifier corretamente para garantir que o Terraform localize e utilize o plugin adequado.
+- Use versionamento para evitar incompatibilidades em ambientes colaborativos.
+- Centralize credenciais e parâmetros sensíveis em arquivos como terraform.tfvars para facilitar a manutenção.
+
+### 🎯 Conclusão
+
+Compreender e configurar corretamente os providers é fundamental para aproveitar todo o potencial do Terraform. Eles permitem que você gerencie uma ampla gama de recursos — em nuvem, local ou serviços especializados — a partir de um único arquivo de configuração, promovendo automação, consistência e escalabilidade.
+
+
 # Resources
+
+### 📌 Visão Geral
+
+Em Terraform, resources são os blocos fundamentais usados para construir e gerenciar componentes de infraestrutura. Eles representam serviços e elementos como máquinas virtuais, redes, volumes de armazenamento, bancos de dados e muito mais. Cada recurso é definido de forma declarativa, especificando o estado desejado da infraestrutura.
+
+### 🧩 Tipos de Recursos
+
+Os recursos podem ser agrupados em categorias, cada uma com propósitos distintos:
+
+- Compute: instâncias de máquinas virtuais, containers, etc.
+- Network: VCNs, subnets, gateways, regras de segurança.
+- Storage: volumes de bloco, buckets de objetos, arquivos.
+- Esses grupos são frequentemente organizados sob o prefixo core, como em oci_core_instance.
+
+### ⚙️ Estrutura de um Bloco de Recurso
+
+```Hcl
+
+resource "oci_core_instance" "example_instance" {
+  availability_domain = var.availability_domain
+  compartment_id      = var.compartment_ID
+  shape               = "VM.Standard2.1"
+  metadata = {
+    ssh_authorized_keys = file("~/.ssh/id_rsa.pub")
+  }
+  # outros atributos...
+}
+
+```
+
+- resource: palavra-chave que inicia o bloco.
+- "oci_core_instance": tipo do recurso (instância de compute no OCI).
+- "example_instance": nome único do recurso dentro da configuração.
+- Atributos: pares chave-valor que definem propriedades do recurso.
+   - Podem ser obrigatórios ou opcionais, dependendo do tipo.
+- metadata: bloco adicional para configurações extras, como chaves SSH.
+
 
 # Outputs
 
+### 📌 Visão Geral
+
+Em Terraform, o conceito de outputs permite extrair e exibir informações de recursos provisionados após a aplicação das configurações. Os outputs são definidos nos arquivos de configuração para tornar atributos ou valores de recursos acessíveis externamente ou referenciáveis por outras partes da infraestrutura.
+
+### 🧩 Finalidade dos Outputs
+
+- Exibir valores importantes após o provisionamento (ex.: IDs, IPs, nomes).
+- Compartilhar dados entre módulos ou entre diferentes configurações.
+- Facilitar integrações com scripts externos ou ferramentas de automação.
+- Ajudar na depuração e no entendimento do estado atual da infraestrutura.
+
+### ⚙️ Exemplo de Uso
+
+- 🔹 Bloco de Recurso
+```Hcl
+
+resource "oci_core_subnet" "example_subnet" {
+  # configurações do subnet...
+}
+
+resource "oci_core_instance" "example_instance" {
+  subnet_id      = oci_core_subnet.example_subnet.id
+  compartment_id = var.compartment_ID
+  # outras configurações...
+}
+
+```
+
+O recurso example_instance referencia dinamicamente o ID do subnet criado, garantindo que o Terraform gerencie dependências corretamente.
+
+- 🔹 Bloco de Output
+
+```Hcl
+
+output "subnet_id" {
+  value = oci_core_subnet.example_subnet.id
+}
+
+```
+
+- 🔹 Bloco de Output
+
+```Hcl
+
+output "subnet_id" {
+  value = oci_core_subnet.example_subnet.id
+}
+
+```
+
+- Após aplicar a configuração (terraform apply), o Terraform exibirá o ID do subnet como resultado.
+- Isso é útil para resumo pós-provisionamento ou para uso em scripts externos.
+
+### ✅ Benefícios
+
+- Automação: facilita o uso de valores em pipelines CI/CD.
+- Organização: separa lógica de infraestrutura da apresentação de dados.
+- Flexibilidade: permite reaproveitar valores sem duplicação de código.
+
+### 🎯 Conclusão
+
+Outputs são uma ferramenta poderosa para resumir, compartilhar e conectar recursos dentro e fora do Terraform. Ao usar outputs corretamente, você melhora a manutenção, integração e rastreabilidade da sua infraestrutura como código.
+
 # Modules
+
+### 📌 Visão Geral
+
+Módulos em Terraform são pacotes auto-contidos de configurações que agrupam recursos relacionados. Eles permitem encapsular e reutilizar componentes de infraestrutura, tornando suas configurações mais modulares, organizadas e fáceis de manter.
+
+### 🧩 Estrutura de um Módulo
+
+Um módulo típico contém:
+
+- Variáveis de entrada (variables.tf) → tornam o módulo flexível e reutilizável.
+- Recursos (main.tf) → definem os componentes da infraestrutura.
+- Outputs (outputs.tf) → expõem informações úteis após o provisionamento.
+
+Exemplo de módulo localizado em modules/compute-instance/main.tf:
+
+- Define variáveis como instance_name, image_ID e subnet_ID.
+- Cria uma instância OCI chamada example_instance, usando os valores das variáveis.
+
+### 🔗 Uso de Módulo no Arquivo Principal
+
+No arquivo main.tf da raiz do projeto:
+```Hcl
+
+module "compute_instance" {
+  source         = "./modules/compute-instance"
+  instance_name  = "web-server"
+  image_ID       = "ocid1.image.oc1..example"
+  subnet_ID      = "ocid1.subnet.oc1..example"
+}
+
+``` 
+
+- O bloco module referencia o caminho do módulo.
+- Os valores fornecidos são passados para as variáveis do módulo.
+- O recurso example_instance será criado com base nesses valores.
+
+### ✅ Benefícios dos Módulos
+
+- Reutilização: use o mesmo módulo em diferentes ambientes (dev, test, prod).
+- Padronização: mantém consistência na criação de recursos.
+- Manutenção simplificada: alterações no módulo se propagam para todos os usos.
+- Escalabilidade: facilita o crescimento da infraestrutura com menos esforço.
+
+### 🎯 Conclusão
+
+Ao encapsular componentes em módulos, você transforma sua infraestrutura em código mais escalável, reutilizável e confiável. Módulos são ideais para equipes que buscam organização e eficiência na gestão de ambientes complexos.
 
 # State 
 
