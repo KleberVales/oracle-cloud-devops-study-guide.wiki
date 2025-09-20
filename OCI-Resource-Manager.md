@@ -2,6 +2,52 @@
 
 # Creating your first stack
 
+Nesta seção, veremos como criar o primeiro stack no OCI Resource Manager, passo a passo, utilizando uma configuração Terraform existente.
+
+### Passo 1 – Preparar a configuração Terraform
+
+1. Localize os arquivos .tf do seu projeto (sem incluir terraform.tfstate ou *.tfvars).
+2. Crie um arquivo .zip contendo apenas os arquivos de configuração e módulos necessários.
+   - Exemplo de comando:
+      ```bash
+
+         zip -ur myconf.zip *.tf
+
+      ```
+   - O parâmetro -r garante inclusão recursiva (para módulos).
+
+3. Verifique o conteúdo do arquivo compactado:
+
+```bash
+
+unzip -l myconf.zip
+
+```
+
+### Passo 2 – Upload no OCI Resource Manager
+
+1. Acesse o console OCI → Developer Services → Resource Manager → Stacks.
+2. Clique em Create Stack e selecione a opção Zip File como fonte de configuração.
+3. Faça upload do arquivo .zip.
+   - Também seria possível usar Object Storage ou Git Provider, mas o .zip é mais simples neste caso.
+4. Defina:
+   - Nome do stack (ex.: My First Stack).
+   - Descrição (opcional).
+   - Compartimento onde será criado.
+   - Versão do Terraform (ex.: 1.2 – a última suportada).
+
+### Passo 3 – Variáveis
+
+Após o upload, o wizard pedirá os valores das variáveis definidas no código Terraform:
+
+- Algumas podem ser preenchidas automaticamente (ex.: compartment OCID, region).
+- Outras exigem entrada manual, como:
+   - subnet_cidr_block → exemplo: 10.0.1.0/24
+   - vcn_name → exemplo: vcn01
+
+
+
+
 # Using Source Providers
 
 O OCI Resource Manager permite usar Terraform Source Providers como repositórios de configuração. Isso garante integração com sistemas de versionamento de código e facilita o gerenciamento centralizado das suas configurações IaC.
