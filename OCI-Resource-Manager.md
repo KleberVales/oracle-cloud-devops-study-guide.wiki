@@ -148,15 +148,15 @@ Eles permitem definir padrões de infraestrutura comuns e reutilizá-los em dife
 
 O Resource Manager permite executar comandos em instâncias provisionadas por meio do provisioner remote-exec. Essa funcionalidade é útil para configurar automaticamente recursos após o provisionamento.
 
-- 🔹 Execução em Instâncias Públicas
+### 🔹 Execução em Instâncias Públicas
    - Quando a instância é criada em uma sub-rede pública com IP público e regras corretas de Security Lists ou NSGs, o remote-exec consegue se conectar via SSH diretamente.
    - Dessa forma, comandos podem ser executados de forma automática após o provisionamento.
 
-- 🔹 Desafio em Instâncias Privadas
+### 🔹 Desafio em Instâncias Privadas
    - Para instâncias criadas em sub-redes privadas, o remote-exec não consegue acessar diretamente via SSH.
    - Nesse caso, é necessário configurar um Resource Manager Private Endpoint.
 
-- 🔹 Private Endpoints
+### 🔹 Private Endpoints
    - Permitem que o Resource Manager se conecte a instâncias em sub-redes privadas, garantindo segurança e isolamento de rede.
    - Podem ser criados:
       - Pelo Console OCI
@@ -164,7 +164,7 @@ O Resource Manager permite executar comandos em instâncias provisionadas por me
    - Requisitos:
       - Uma VCN e uma sub-rede já definidos na configuração.
 
-- 🔹 Configuração Terraform
+### 🔹 Configuração Terraform
 1. Recurso Private Endpoint – define o endpoint privado na sub-rede escolhida.
 2. Data Block – relaciona a instância privada ao endpoint que será usado.
 3. Remote-exec Provisioner – utiliza o host do data block e executa os comandos desejados na instância privada.
