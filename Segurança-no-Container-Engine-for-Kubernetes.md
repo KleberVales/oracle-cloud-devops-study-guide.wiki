@@ -1,4 +1,4 @@
-# Adding a Service Account Authentication Token to a Kubeconfig File
+# Adicionando um Token de Autenticação de Conta de Serviço ao Arquivo Kubeconfig
 
 ### Visão Geral
 
@@ -63,7 +63,7 @@ kubectl config use-context ci-context
 
 Agora seu kubeconfig inclui um usuário baseado em Service Account, com token de longa duração e permissões de administrador de cluster. Ferramentas de CI/CD podem usar esse contexto para acessar o Kubernetes sem depender de tokens curtos de usuários humanos.
 
-# Access Control in Container Engine for Kubernetes
+# Controle de Acesso no Container Engine for Kubernetes
 
 ### 📌 Visão Geral
 
@@ -119,7 +119,7 @@ Exceção: operações de criação de Role e ClusterRole não passam pela checa
 - RBAC → adiciona granularidade e controle detalhado dentro do cluster.
 - Juntos, garantem segurança, flexibilidade e governança no acesso ao Kubernetes no OKE.
 
-# Managing Secrets for Kubernetes Cluester
+# Gerenciando Segredos no Cluster Kubernetes
 
 ### 📌 Visão Geral
 
@@ -157,7 +157,7 @@ Gerenciar segredos em clusters Kubernetes é essencial para proteger informaçõ
 - Ambas as abordagens garantem proteção, integridade e flexibilidade no uso de informações sensíveis em aplicações.
 
 
-# OKE: Image Security
+# OKE: Segurança de Imagens
 
 ### 📌 Visão Geral
 
@@ -194,7 +194,7 @@ No cenário dinâmico de aplicações conteinerizadas, a segurança das imagens 
 - Isso garante que apenas imagens assinadas com chaves autorizadas do OCI Registry possam ser implantadas, reforçando a conformidade e a segurança.
 
 
-# Enforcing the Use of Signed Images from OCIR
+# Aplicando o Uso de Imagens Assinadas do OCIR
 
 ### 📌 Visão Geral
 
@@ -260,7 +260,7 @@ A segurança de imagens no OKE é um pilar essencial para proteger aplicações 
 - Fontes confiáveis (políticas de verificação com chaves específicas).
 - Flexibilidade controlada (uso de annotations para exceções).
 
-# Encrypting Data At Rest and Data in Transit with the Block Volume Service
+# Criptografando Dados em Repouso e em Trânsito com o Serviço de Volume em Bloco
 
 ### 📌 Visão Geral
 
@@ -328,7 +328,7 @@ false | iSCSI | não definido | Criptografia apenas em repouso com chave Oracle
 
 
 
-# Encrypting Data At Rest and Data in Transit with the File Storage Service
+# Criptografando Dados em Repouso e em Trânsito com o Serviço de Armazenamento de Arquivos
 
 ### 📌 Visão Geral
 
