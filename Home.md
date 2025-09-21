@@ -1,8 +1,8 @@
 # OCI-DevOps-Professional
 
 ##  [1. Introdução ao DevOps](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/01.-DevOps-Introdutions)  
-##  [2. Microsserviços e Conteinerização](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/Microservices-and-Containerization)
-##  [3. Fundamentos de Kubernetes](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/Kubernetes-Basics)
+##  [2. Microsserviços e Conteinerização](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/02.-Microservices-and-Containerization)
+##  [3. Fundamentos de Kubernetes](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/03.-Kubernetes-Basics)
 ##  [4. OKE e trabalho com manage nodes](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/OKE-e-trabalho-com-managed-nodes)
 ##  [5. Configurando o acesso ao Cluster OKE](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/Setting-up-OKE-Cluster-access)
 ##  [6. Trabalhando com virtual nodes no OKE](https://github.com/KleberVales/OCI-DevOps-Professional/wiki/Trabalhando-com-Virtual-Nodes-no-OKE)
