@@ -12,7 +12,7 @@ O objetivo desta wiki é servir como **material de estudo e consulta prática**,
 ### 🔹 Fundamentos
 1. [Introdução ao DevOps](./Introdução-ao-DevOps)  
 2. [Microsserviços e Conteinerização](./Microsserviços-e-Conteinerização)  
-3. [Fundamentos de Kubernetes](./Fundamentos-de-Kubernetes)  
+3. [Fundamentos de Kubernetes](./03.-Kubernetes-Basics)  
 
 ---
 
