@@ -17,8 +17,8 @@ O objetivo desta wiki é servir como **material de estudo e consulta prática**,
 ---
 
 ### 🔹 Oracle Kubernetes Engine (OKE)
-4. [OKE e trabalho com manage nodes](./OKE-e-trabalho-com-manage-nodes)  
-5. [Configurando o acesso ao Cluster OKE](./Configurando-o-acesso-ao-Cluster-OKE)  
+4. [OKE e trabalho com manage nodes](./04.-OKE-e-trabalho-com-managed-nodes)  
+5. [Configurando o acesso ao Cluster OKE](./05.-Setting-up-OKE-Cluster-access)  
 6. [Trabalhando com virtual nodes no OKE](./Trabalhando-com-virtual-nodes-no-OKE)  
 7. [Trabalhando com Nós Autogerenciados](./Trabalhando-com-Nós-Autogerenciados)  
 8. [Gerenciando implantações no Kubernetes](./Gerenciando-implantações-no-Kubernetes)  
