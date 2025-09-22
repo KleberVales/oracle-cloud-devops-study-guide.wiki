@@ -29,22 +29,22 @@ O objetivo desta wiki é servir como **material de estudo e consulta prática**,
 ---
 
 ### 🔹 Projetos com OCI DevOps
-12. [Projeto OCI DevOps: Conceitos Básicos](./Projeto-OCI-DevOps-Conceitos-Básicos)  
-13. [Projeto OCI DevOps: Integração Contínua e Entrega Contínua (CI-CD)](./Projeto-OCI-DevOps-Integração-Contínua-e-Entrega-Contínua-CI-CD)  
-14. [Projeto OCI DevOps: Estratégias de Implantação](./Projeto-OCI-DevOps-Estratégias-de-Implantação)  
-15. [Projeto OCI DevOps: Implantações com Helm Charts](./Projeto-OCI-DevOps-Implantações-com-Helm-Charts)  
+12. [Projeto OCI DevOps: Conceitos Básicos](./12.-Projeto-OCI-DevOps:-Conceitos-Básicos)  
+13. [Projeto OCI DevOps: Integração Contínua e Entrega Contínua (CI-CD)](./13.-Projeto-OCI-DevOps:-Integração-Contínua-e-Entrega-Contínua-(CI-CD))  
+14. [Projeto OCI DevOps: Estratégias de Implantação](./14.-Projeto-OCI-DevOps:-Estratégias-de-Implantação)  
+15. [Projeto OCI DevOps: Implantações com Helm Charts](./15.-Projeto-OCI-DevOps:-Implantações-com-Helm-Charts)  
 
 ---
 
 ### 🔹 Infraestrutura como Código
-16. [Terraform: Infraestrutura como Código](./Terraform-Infraestrutura-como-Código)  
-17. [OCI Resource Manager](./OCI-Resource-Manager)  
+16. [Terraform: Infraestrutura como Código](./16.-Terraform:-Infraestrutura-como-Código)  
+17. [OCI Resource Manager](./17.-OCI-Resource-Manager)  
 
 ---
 
 ### 🔹 Segurança e Observabilidade
-18. [DevSecOps](./DevSecOps)  
-19. [Serviços de Observabilidade](./Serviços-de-Observabilidade)  
+18. [DevSecOps](./18.-DevSecOps)  
+19. [Serviços de Observabilidade](./19.-Serviços-de-Observabilidade)  
 
 ---
 
