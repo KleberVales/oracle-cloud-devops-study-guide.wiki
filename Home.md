@@ -19,12 +19,12 @@ O objetivo desta wiki é servir como **material de estudo e consulta prática**,
 ### 🔹 Oracle Kubernetes Engine (OKE)
 4. [OKE e trabalho com manage nodes](./04.-OKE-e-trabalho-com-managed-nodes)  
 5. [Configurando o acesso ao Cluster OKE](./05.-Setting-up-OKE-Cluster-access)  
-6. [Trabalhando com virtual nodes no OKE](./Trabalhando-com-virtual-nodes-no-OKE)  
-7. [Trabalhando com Nós Autogerenciados](./Trabalhando-com-Nós-Autogerenciados)  
-8. [Gerenciando implantações no Kubernetes](./Gerenciando-implantações-no-Kubernetes)  
-9. [Configurando Armazenamento para Clusters Kubernetes no OKE](./Configurando-Armazenamento-para-Clusters-Kubernetes-no-OKE)  
-10. [Administrando e Gerenciando Clusters OKE](./Administrando-e-Gerenciando-Clusters-OKE)  
-11. [Segurança no Container Engine for Kubernetes](./Segurança-no-Container-Engine-for-Kubernetes)  
+6. [Trabalhando com virtual nodes no OKE](./06.-Trabalhando-com-Virtual-Nodes-no-OKE)  
+7. [Trabalhando com Nós Autogerenciados](./07.-Trabalhando-com-Nós-Autogerenciados)  
+8. [Gerenciando implantações no Kubernetes](./08.-Gerenciando-implantações-no-Kubernetes)  
+9. [Configurando Armazenamento para Clusters Kubernetes no OKE](./09.-Configurando-Armazenamento-para-Clusters-Kubernetes-no-OKE)  
+10. [Administrando e Gerenciando Clusters OKE](./10.-Administrando-e-Gerenciando-Clusters-OKE)  
+11. [Segurança no Container Engine for Kubernetes](./11.-Segurança-no-Container-Engine-for-Kubernetes)  
 
 ---
 
