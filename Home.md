@@ -56,6 +56,4 @@ Ela pode ser usada para:
 - Base para **certificações e trilhas profissionais**.  
 
 ---
-
-✍️ Autor: **Kleber Vales**  
-📅 Projeto de estudos em DevOps, Cloud, Kubernetes e Oracle Cloud Infrastructure.  
+ 
