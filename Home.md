@@ -10,7 +10,7 @@ O objetivo desta wiki é servir como **material de estudo e consulta prática**,
 ## 📑 Estrutura da Wiki
 
 ### 🔹 Fundamentos
-1. [Introdução ao DevOps](./Introdução-ao-DevOps)  
+1. [Introdução ao DevOps](./01.-DevOps-Introdutions)  
 2. [Microsserviços e Conteinerização](./02.-Microservices-and-Containerization)  
 3. [Fundamentos de Kubernetes](./03.-Kubernetes-Basics)  
 
